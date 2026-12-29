@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LitTS</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="service.path" />
+    <EmbeddedResource Include="gmail-client.json" Condition="Exists('gmail-client.json')" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="Google.Apis.Gmail.v1" Version="1.79.0.4352" />
+    <PackageReference Include="MimeKit" Version="5.2.1" />
+  </ItemGroup>
+</Project>
