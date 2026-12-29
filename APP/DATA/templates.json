@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "serviceDate": "2026-06-14",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "06-14-26-morning-worship-1783473393857995",
+      "name": "Communion Worship",
+      "createdAt": "2026-07-07T20:16:33.857995",
+      "modifiedAt": "2026-07-07T20:17:42.577387"
+    },
+    {
+      "serviceDate": "2026-07-12",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "07-12-26-sunday-morning-worship-1783308604815834",
+      "name": "Morning Worship",
+      "createdAt": "2026-07-05T22:30:04.815834",
+      "modifiedAt": "2026-07-05T22:30:51.182503"
+    }
+  ]
+}

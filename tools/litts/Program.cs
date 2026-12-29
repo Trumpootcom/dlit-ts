@@ -273,7 +273,7 @@ internal sealed partial class PlannerWindow : Window
         while (day.DayOfWeek != DayOfWeek.Sunday || store.Services.Any(s => s.ServiceDate == day))
             day = day.AddDays(1);
         var now = DateTime.Now.ToString("O");
-        LoadService(new Service(day, template.ServiceName, template.Items, Guid.NewGuid().ToString(),
+        LoadService(new Service(day, template.ServiceName, [.. template.Items], Guid.NewGuid().ToString(),
             template.ServiceName, now, now), true);
     }
 

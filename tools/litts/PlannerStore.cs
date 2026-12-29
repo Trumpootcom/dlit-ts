@@ -21,6 +21,11 @@ internal record Service(DateOnly ServiceDate, string ServiceName, Entry[] Items,
 
 internal record Song(Entry Item, string Search);
 internal record Book(string Folder, Entry[] Songs);
+internal record ServiceTemplate(string Id, string Name, string ServiceName, Entry[] Items,
+    string CreatedAt, string ModifiedAt)
+{
+    [JsonExtensionData] public Dictionary<string, JsonElement>? Extra { get; init; }
+}
 
 internal sealed class PlannerStore
 {
@@ -34,9 +39,9 @@ internal sealed class PlannerStore
     private readonly string data;
     private readonly string root;
     private readonly Dictionary<string, string> bookPaths = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, Service> services = new();
+    private readonly ServiceFile services;
     public IEnumerable<Service> Services => services.Values.OrderByDescending(s => s.ServiceDate);
-    public Dictionary<string, Service> Templates { get; } = new();
+    public IReadOnlyDictionary<string, ServiceTemplate> Templates { get; }
     public List<Song> Songs { get; } = [];
     public Dictionary<string, SortedDictionary<string, int>> Usage { get; } = new();
 
@@ -47,10 +52,8 @@ internal sealed class PlannerStore
     {
         this.root = root;
         data = Path.Combine(root, "APP", "DATA");
-        foreach (var path in Directory.GetFiles(Path.Combine(data, "SERVICES"), "*.json"))
-            services.Add(Path.GetFileNameWithoutExtension(path), Read<Service>(path));
-        foreach (var path in Directory.GetFiles(Path.Combine(data, "TEMPLATES"), "*.json"))
-            Templates.Add(Path.GetFileNameWithoutExtension(path), Read<Service>(path));
+        services = new ServiceFile(data, Json);
+        Templates = ReadTemplates(Path.Combine(data, "templates.json"));
         RebuildUsage();
 
         foreach (var path in Directory.GetDirectories(Path.Combine(root, "library")).Order())
@@ -67,6 +70,30 @@ internal sealed class PlannerStore
                 Songs.Add(new Song(item, $"{item.Number} {item.Title} {firstLine}"));
             }
         }
+    }
+
+    private sealed record TemplateDocument(int Version, ServiceTemplate[] Templates);
+
+    private static Dictionary<string, ServiceTemplate> ReadTemplates(string path)
+    {
+        var document = Read<TemplateDocument>(path);
+        if (document.Version != 1 || document.Templates == null)
+            throw new InvalidDataException($"Expected version 1 and a templates array in {path}.");
+
+        var templates = new Dictionary<string, ServiceTemplate>(StringComparer.OrdinalIgnoreCase);
+        var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var template in document.Templates)
+        {
+            if (template == null || string.IsNullOrWhiteSpace(template.Id) ||
+                string.IsNullOrWhiteSpace(template.Name) || string.IsNullOrWhiteSpace(template.ServiceName) ||
+                template.Items == null || template.Items.Any(item => item == null || string.IsNullOrWhiteSpace(item.Type)))
+                throw new InvalidDataException($"Invalid template or order of worship in {path}.");
+            if (!ids.Add(template.Id))
+                throw new InvalidDataException($"Duplicate template ID: {template.Id}.");
+            if (!templates.TryAdd(template.Name.Trim(), template))
+                throw new InvalidDataException($"Duplicate template name: {template.Name}.");
+        }
+        return templates;
     }
 
     public ServiceExport PlanExport(Service service) => new(root, service, bookPaths);
@@ -109,22 +136,9 @@ internal sealed class PlannerStore
 
     public Service Save(Service draft)
     {
-        var date = draft.ServiceDate.ToString("yyyy-MM-dd");
-        var previous = services.FirstOrDefault(pair => pair.Value.Id == draft.Id).Key;
-        if (services.TryGetValue(date, out var other) && other.Id != draft.Id)
-            throw new InvalidOperationException("A service already exists on that date.");
-        var folder = Path.Combine(data, "SERVICES");
-        var target = Path.Combine(folder, date + ".json");
         var saved = draft with { ModifiedAt = DateTime.Now.ToString("O"),
             Name = $"{draft.ServiceDate:MM-dd-yy} {draft.ServiceName}" };
-        Write(target, saved, previous == date);
-        if (previous != null && previous != date)
-        {
-            try { File.Delete(Path.Combine(folder, previous + ".json")); }
-            catch { File.Delete(target); throw; }
-            services.Remove(previous);
-        }
-        services[date] = saved;
+        services.Save(saved);
         RebuildUsage();
         return saved;
     }

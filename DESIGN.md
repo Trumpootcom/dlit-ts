@@ -15,10 +15,11 @@ LITURGIST/
     Liturgist.exe
     DATA/
       settings.json
-      SERVICES/
-        2026-10-31.json
-      TEMPLATES/
-        Sunday Morning.json
+      services.json
+      services.json.bak
+      templates.json
+      SONGS/
+        hymn-arrangement.json
   HYMNALS/
     hymnals.json
     GloryToGod/
@@ -63,7 +64,9 @@ Every hymnal follows the same structure as `GloryToGod` in the example.
 - `SERVICES/` is the folder browsed directly on the Yamaha CLP piano.
 - Each prepared service has a date-named folder containing only MIDI files.
 - MIDI filenames use a numeric prefix to reflect the order of worship, such as `01-song.mid`.
-- The saved service definition resides in `APP/DATA/SERVICES/` and is the source for generating the MIDI playlist.
+- `APP/DATA/services.json` stores the latest saved state of each service in a version 1 document with a `services` array. LitTS updates by ID, allows one service per date and uses the order of `items` for the MIDI playlist.
+- Saving replaces the validated file and retains the previous version as `services.json.bak`. Close LitTS before restoring a backup. The original dated files under `APP/DATA/SERVICES/` are migration backups only. Undo and redo are session-only.
+- `APP/DATA/templates.json` holds a version 1 document with a `templates` array. Each template has a unique ID and name. New services copy its ordered items and service name and get their own date and ID. The original files in `APP/DATA/TEMPLATES/` are migration backups only.
 
 ## Exports
 

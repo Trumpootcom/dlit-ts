@@ -1,0 +1,3215 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "serviceDate": "2026-05-24",
+      "serviceName": "Pentecost Sunday",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P286",
+          "title": "Breathe on Me, Breath of God",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P408",
+          "title": "There’s a Sweet, Sweet Spirit",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P288",
+          "title": "Spirit of the Living God",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W404",
+          "title": "Precious Lord, Take My Hand",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "05-24-26-pentecost-sunday-1783473799801313",
+      "name": "05-24-26 Pentecost Sunday",
+      "createdAt": "2026-07-07T20:23:19.801313",
+      "modifiedAt": "2026-07-07T20:24:09.196479"
+    },
+    {
+      "serviceDate": "2026-05-31",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P001",
+          "title": "Holy, Holy, Holy! Lord God Almighty!",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P838",
+          "title": "Standing on the Promises",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W468",
+          "title": "Fishers of Men",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W008",
+          "title": "Make Me a Channel of Your Peace",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "05-31-26-morning-worship-1783473706395713",
+      "name": "05-31-26 Morning Worship",
+      "createdAt": "2026-07-07T20:21:46.395713",
+      "modifiedAt": "2026-07-07T20:22:31.197551"
+    },
+    {
+      "serviceDate": "2026-06-07",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P039",
+          "title": "Great Is Thy Faithfulness",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P032",
+          "title": "I Sing the Mighty Power of God",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P835",
+          "title": "Just a Closer Walk with Thee",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P353",
+          "title": "My Hope Is Built on Nothing Less",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "06-07-26-morning-worship-1783473614454742",
+      "name": "06-07-26 Morning Worship",
+      "createdAt": "2026-07-07T20:20:14.454742",
+      "modifiedAt": "2026-07-07T20:20:58.512412"
+    },
+    {
+      "serviceDate": "2026-06-14",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P634",
+          "title": "To God Be the Glory",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P829",
+          "title": "My Faith Looks Up to Thee",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P824",
+          "title": "There Is a Place of Quiet Rest (Near to the Heart of God)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P837",
+          "title": "What a Fellowship, What a Joy Divine (Leaning on the Everlasting Arms)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "06-14-26-morning-worship-1783473481810235",
+      "name": "06-14-26 Morning Worship",
+      "createdAt": "2026-07-07T20:18:01.810235",
+      "modifiedAt": "2026-07-07T20:18:49.983978"
+    },
+    {
+      "serviceDate": "2026-06-21",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P649",
+          "title": "Amazing Grace, How Sweet the Sound",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P196",
+          "title": "All Glory, Laud, and Honor",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P263",
+          "title": "All Hail the Power of Jesus’ Name!",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P661",
+          "title": "Why Should I Feel Discouraged? (His Eye Is on the Sparrow)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "06-21-26-morning-worship-1783473321706663",
+      "name": "06-21-26 Morning Worship",
+      "createdAt": "2026-07-07T20:15:21.706663",
+      "modifiedAt": "2026-07-07T20:16:12.919397"
+    },
+    {
+      "serviceDate": "2026-06-28",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P475",
+          "title": "Come, Thou Fount of Every Blessing",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P630",
+          "title": "Fairest Lord Jesus",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P041",
+          "title": "O Worship the King, All Glorious Above!",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P462",
+          "title": "I Love to Tell the Story",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "06-28-26-morning-worship-1783473215432769",
+      "name": "06-28-26 Morning Worship",
+      "createdAt": "2026-07-07T20:13:35.432769",
+      "modifiedAt": "2026-07-07T20:14:59.099541"
+    },
+    {
+      "serviceDate": "2026-07-05",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P354",
+          "title": "Mine Eyes Have Seen the Glory",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P338",
+          "title": "O Beautiful for Spacious Skies",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P337",
+          "title": "My Country, ’Tis of Thee",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W004",
+          "title": "God Bless America",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "07-05-26-morning-worship-1783371820523624",
+      "name": "07-05-26 Morning Worship",
+      "createdAt": "2026-07-06T16:03:40.523624",
+      "modifiedAt": "2026-07-07T20:12:52.010255"
+    },
+    {
+      "serviceDate": "2026-07-12",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P611",
+          "title": "Joyful, Joyful, We Adore Thee",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P187",
+          "title": "Savior, like a Shepherd Lead Us",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P451",
+          "title": "Open My Eyes, That I May See",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P452",
+          "title": "Open the Eyes of My Heart",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "07-12-26-morning-worship-1783308665322112",
+      "name": "07-12-26 Morning Worship",
+      "createdAt": "2026-07-05T22:31:05.322112",
+      "modifiedAt": "2026-07-07T20:36:21.272721"
+    },
+    {
+      "serviceDate": "2026-07-19",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P839",
+          "title": "Blessed Assurance, Jesus Is Mine!",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P366",
+          "title": "Love Divine, All Loves Excelling",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P724",
+          "title": "O Jesus, I Have Promised",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P406",
+          "title": "We Are Standing on Holy Ground (Holy Ground)",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "07-19-26-morning-worship-1783372455917811",
+      "name": "07-19-26 Morning Worship",
+      "createdAt": "2026-07-06T16:14:15.917811",
+      "modifiedAt": "2026-07-18T15:35:58.522708"
+    },
+    {
+      "serviceDate": "2026-07-26",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P610",
+          "title": "O for a Thousand Tongues to Sing",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W468",
+          "title": "Fishers of Men",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P828",
+          "title": "More Love to Thee, O Christ",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W463",
+          "title": "Bringing in the Sheaves",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "07-26-26-morning-worship-1784718928577492",
+      "name": "07-26-26 Morning Worship",
+      "createdAt": "2026-07-22T06:15:28.577492",
+      "modifiedAt": "2026-07-25T12:44:56.334196"
+    },
+    {
+      "serviceDate": "2026-08-02",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P268",
+          "title": "Crown Him with Many Crowns",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P197",
+          "title": "Hosanna, Loud Hosanna",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P525",
+          "title": "Let Us Break Bread Together",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P729",
+          "title": "Lord, I Want to Be a Christian",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "08-02-26-morning-worship-1785432317106356",
+      "name": "08-02-26 Morning Worship",
+      "createdAt": "2026-07-30T12:25:17.106356",
+      "modifiedAt": "2026-07-30T12:29:22.649209"
+    },
+    {
+      "serviceDate": "2026-08-09",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P353",
+          "title": "My Hope Is Built on Nothing Less",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P834",
+          "title": "Precious Lord, Take My Hand",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P697",
+          "title": "Take My Life",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "08-09-26-morning-worship-1785853509437039",
+      "name": "08-09-26 Morning Worship",
+      "createdAt": "2026-08-04T09:25:09.437039",
+      "modifiedAt": "2026-08-04T09:58:07.560750"
+    },
+    {
+      "serviceDate": "2026-08-16",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P634",
+          "title": "To God Be the Glory",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P438",
+          "title": "Rock of Ages, Cleft for Me",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P518",
+          "title": "Your Only Son (Lamb of God)",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P837",
+          "title": "What a Fellowship, What a Joy Divine (Leaning on the Everlasting Arms)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "08-16-26-morning-worship-1786500059522849",
+      "name": "08-16-26 Morning Worship",
+      "createdAt": "2026-08-11T21:00:59.522849",
+      "modifiedAt": "2026-08-11T21:18:27.516468"
+    },
+    {
+      "serviceDate": "2026-08-23",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P263",
+          "title": "All Hail the Power of Jesus’ Name!",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P002",
+          "title": "Come, Thou Almighty King",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P321",
+          "title": "The Church’s One Foundation",
+          "hasMidi": true,
+          "hasImage": false
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W121",
+          "title": "There's a Song in the Air",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "08-23-26-morning-worship-1787147742531622",
+      "name": "08-23-26 Morning Worship",
+      "createdAt": "2026-08-19T08:55:42.531622",
+      "modifiedAt": "2026-08-19T09:01:06.066916"
+    },
+    {
+      "serviceDate": "2026-08-30",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P275",
+          "title": "A Mighty Fortress Is Our God",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P406",
+          "title": "We Are Standing on Holy Ground (Holy Ground)",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P465",
+          "title": "What a Friend We Have in Jesus (???? ????)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P418",
+          "title": "Softly and Tenderly Jesus Is Calling",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "08-30-26-morning-worship-1787530689254890",
+      "name": "08-30-26 Morning Worship",
+      "createdAt": "2026-08-23T19:18:09.254890",
+      "modifiedAt": "2026-09-02T17:33:55.902204"
+    },
+    {
+      "serviceDate": "2026-09-06",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P065",
+          "title": "Guide Me, O Thou Great Jehovah",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P475",
+          "title": "Come, Thou Fount of Every Blessing",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P521",
+          "title": "In Remembrance of Me",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W281",
+          "title": "O, How I Love Jesus",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "09-06-26-morning-worship-1788388005708001",
+      "name": "09-06-26 Morning Worship",
+      "createdAt": "2026-09-02T17:26:45.708001",
+      "modifiedAt": "2026-09-02T17:53:55.879294"
+    },
+    {
+      "serviceDate": "2026-09-13",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P649",
+          "title": "Amazing Grace, How Sweet the Sound",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P630",
+          "title": "Fairest Lord Jesus",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W008",
+          "title": "Make Me a Channel of Your Peace",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P829",
+          "title": "My Faith Looks Up to Thee",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "09-13-26-morning-worship-1788973628676229",
+      "name": "09-13-26 Morning Worship",
+      "createdAt": "2026-09-09T12:07:08.676229",
+      "modifiedAt": "2026-09-09T12:10:27.619292"
+    },
+    {
+      "serviceDate": "2026-09-20",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W196",
+          "title": "Trust and Obey",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P039",
+          "title": "Great Is Thy Faithfulness",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P724",
+          "title": "O Jesus, I Have Promised",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W003",
+          "title": "Give Thanks",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "09-20-26-morning-worship-1789592546864869",
+      "name": "09-20-26 Morning Worship",
+      "createdAt": "2026-09-16T16:02:26.864869",
+      "modifiedAt": "2026-09-16T18:08:54.696321"
+    },
+    {
+      "serviceDate": "2026-09-27",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P014",
+          "title": "For the Beauty of the Earth",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P269",
+          "title": "Lead On, O King Eternal!",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P353",
+          "title": "My Hope Is Built on Nothing Less",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W005",
+          "title": "I'll Fly Away",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "09-27-26-morning-worship-1790123243998023",
+      "name": "09-27-26 Morning Worship",
+      "createdAt": "2026-09-22T19:27:23.998023",
+      "modifiedAt": "2026-09-22T19:49:17.463935"
+    },
+    {
+      "serviceDate": "2026-10-04",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P196",
+          "title": "All Glory, Laud, and Honor",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P451",
+          "title": "Open My Eyes, That I May See",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P521",
+          "title": "In Remembrance of Me",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W078",
+          "title": "Sweet, Sweet Spirit",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "10-04-26-morning-worship-1790774063455060",
+      "name": "10-04-26 Morning Worship",
+      "createdAt": "2026-09-30T08:14:23.455060",
+      "modifiedAt": "2026-09-30T08:29:25.659595"
+    },
+    {
+      "serviceDate": "2026-10-11",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P035",
+          "title": "Praise Ye the Lord, the Almighty",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "HymnsOfFaith",
+          "number": "R340",
+          "title": "Christ Receiveth Sinful Men",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "placeholder",
+          "label": "PLACEHOLDER"
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P824",
+          "title": "There Is a Place of Quiet Rest (Near to the Heart of God)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "10-11-26-morning-worship-1791326446725104",
+      "name": "10-11-26 Morning Worship",
+      "createdAt": "2026-10-06T17:40:46.725104",
+      "modifiedAt": "2026-10-06T18:09:50.617752"
+    },
+    {
+      "serviceDate": "2026-10-18",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P041",
+          "title": "O Worship the King, All Glorious Above!",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P697",
+          "title": "Take My Life",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "HymnsOfFaith",
+          "number": "R219",
+          "title": "He hideth My Soul",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P647",
+          "title": "Give Thanks",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "10-18-26-morning-worship-1791858326888282",
+      "name": "10-18-26 Morning Worship",
+      "createdAt": "2026-10-12T21:25:26.888282",
+      "modifiedAt": "2026-10-12T21:33:27.613053"
+    },
+    {
+      "serviceDate": "2026-10-25",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P366",
+          "title": "Love Divine, All Loves Excelling",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P188",
+          "title": "Jesus Loves Me!",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W281",
+          "title": "O, How I Love Jesus",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P828",
+          "title": "More Love to Thee, O Christ",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "10-25-26-morning-worship-1792586547767540",
+      "name": "10-25-26 Morning Worship",
+      "createdAt": "2026-10-21T07:42:27.767540",
+      "modifiedAt": "2026-10-21T07:44:32.267916"
+    },
+    {
+      "serviceDate": "2026-11-01",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "HymnsOfFaith",
+          "number": "R511",
+          "title": "On Jordan's Stormy Bank",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P065",
+          "title": "Guide Me, O Thou Great Jehovah",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P525",
+          "title": "Let Us Break Bread Together",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P032",
+          "title": "I Sing the Mighty Power of God",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "11-01-26-morning-worship-1793064298228319",
+      "name": "11-01-26 Morning Worship",
+      "createdAt": "2026-10-26T20:24:58.228319",
+      "modifiedAt": "2026-10-26T20:49:28.511428"
+    },
+    {
+      "serviceDate": "2026-11-08",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P475",
+          "title": "Come, Thou Fount of Every Blessing",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W196",
+          "title": "Trust and Obey",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P634",
+          "title": "To God Be the Glory",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P834",
+          "title": "Precious Lord, Take My Hand",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "11-07-26-morning-worship-1793809593688324",
+      "name": "11-08-26 Morning Worship",
+      "createdAt": "2026-11-04T10:26:33.688324",
+      "modifiedAt": "2026-11-04T10:31:23.357783"
+    },
+    {
+      "serviceDate": "2026-11-15",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P002",
+          "title": "Come, Thou Almighty King",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P307",
+          "title": "God of Grace and God of Glory",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P835",
+          "title": "Just a Closer Walk with Thee",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "HymnsOfFaith",
+          "number": "R482",
+          "title": "We'll work till jesus comes",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "11-15-26-morning-worship-1794964783364153",
+      "name": "11-15-26 Morning Worship",
+      "createdAt": "2026-11-17T19:19:43.364153",
+      "modifiedAt": "2026-11-17T19:21:05.846608"
+    },
+    {
+      "serviceDate": "2026-11-22",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P268",
+          "title": "Crown Him with Many Crowns",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P438",
+          "title": "Rock of Ages, Cleft for Me",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P187",
+          "title": "Savior, like a Shepherd Lead Us",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P418",
+          "title": "Softly and Tenderly Jesus Is Calling",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "11-22-26-morning-worship-1794964930176231",
+      "name": "11-22-26 Morning Worship",
+      "createdAt": "2026-11-17T19:22:10.176231",
+      "modifiedAt": "2026-11-17T19:27:02.026175"
+    },
+    {
+      "serviceDate": "2026-11-29",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P093",
+          "title": "Lift Up Your Heads, Ye Mighty Gates",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "HymnsOfFaith",
+          "number": "R054",
+          "title": "Come Thou Almighty King",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P082",
+          "title": "Come, Thou Long-Expected Jesus",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P121",
+          "title": "O Little Town of Bethlehem",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "11-29-26-morning-worship-1795636379205996",
+      "name": "11-29-26 Morning Worship",
+      "createdAt": "2026-11-25T13:52:59.205996",
+      "modifiedAt": "2026-11-25T14:14:12.166349"
+    },
+    {
+      "serviceDate": "2026-12-06",
+      "serviceName": "Advent Peace",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P123",
+          "title": "It Came Upon the Midnight Clear",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W214",
+          "title": "I Heard the Bells on Christmas Day",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P753",
+          "title": "Make Me a Channel of Your Peace (Prayer of St. Francis)",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P113",
+          "title": "Angels We Have Heard on High",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "12-06-26-advent-peace-1796132997015853",
+      "name": "12-06-26 Advent Peace",
+      "createdAt": "2026-12-01T07:49:57.015853",
+      "modifiedAt": "2026-12-01T07:57:09.587835"
+    },
+    {
+      "serviceDate": "2026-12-13",
+      "serviceName": "Advent Joy",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P134",
+          "title": "Joy to the World",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P119",
+          "title": "Hark! The Herald Angels Sing",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P143",
+          "title": "Angels, from the Realms of Glory",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P133",
+          "title": "O Come, All Ye Faithful",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "12-13-26-advent-joy-1796787186860852",
+      "name": "12-13-26 Advent Joy",
+      "createdAt": "2026-12-08T21:33:06.860852",
+      "modifiedAt": "2026-12-08T21:37:44.882754"
+    },
+    {
+      "serviceDate": "2026-12-20",
+      "serviceName": "Advent Joy",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P136",
+          "title": "Go, Tell It on the Mountain",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P151",
+          "title": "We Three Kings of Orient Are",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P118",
+          "title": "While Shepherds Watched Their Flocks",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "APOSTLE",
+          "title": "Apostles Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P132",
+          "title": "Good Christian Friends, Rejoice",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "12-20-26-advent-joy-1797436330171921",
+      "name": "12-20-26 Advent Joy",
+      "createdAt": "2026-12-16T09:52:10.171921",
+      "modifiedAt": "2026-12-16T10:29:38.100197"
+    },
+    {
+      "serviceDate": "2026-12-24",
+      "serviceName": "Christmas Eve",
+      "items": [
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P115",
+          "title": "Away in a Manger",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P121",
+          "title": "O Little Town of Bethlehem",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P113",
+          "title": "Angels We Have Heard on High",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P136",
+          "title": "Go, Tell It on the Mountain",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P134",
+          "title": "Joy to the World",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P122",
+          "title": "Silent Night, Holy Night!",
+          "hasMidi": false,
+          "hasImage": true
+        }
+      ],
+      "id": "12-24-26-christmas-eve-1798130873913244",
+      "name": "12-24-26 Christmas Eve",
+      "createdAt": "2026-12-24T10:47:53.913244",
+      "modifiedAt": "2026-12-24T10:53:32.819870"
+    },
+    {
+      "serviceDate": "2027-01-03",
+      "serviceName": "Morning Worship",
+      "items": [
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P634",
+          "title": "To God Be the Glory",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P375",
+          "title": "Shall We Gather at the River",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GLORIA_PATRI",
+          "title": "Gloria Patri",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "GloryToGod",
+          "number": "P458",
+          "title": "Thy Word Is a Lamp unto My Feet",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "NICENE",
+          "title": "Nicene Creed",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "DOXOLOGY",
+          "title": "Doxology",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "liturgy",
+          "hymnalFolder": "Liturgy",
+          "number": "OUR_FATHER",
+          "title": "Our Father",
+          "hasMidi": false,
+          "hasImage": true
+        },
+        {
+          "type": "hymn",
+          "hymnalFolder": "WhiteFolder",
+          "number": "W998",
+          "title": "Here We I Am To Worship",
+          "hasMidi": false,
+          "hasImage": false
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "GOD_BE_WITH",
+          "title": "God Be With You",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "FAMILY",
+          "title": "Family of God (Chorus)",
+          "hasMidi": true,
+          "hasImage": true
+        },
+        {
+          "type": "template",
+          "hymnalFolder": "Template",
+          "number": "HAPPY_BDAY",
+          "title": "Happy Birthday",
+          "hasMidi": true,
+          "hasImage": false
+        }
+      ],
+      "id": "e0d646e0-213b-4844-9ace-e813ff28745f",
+      "name": "01-03-27 Morning Worship",
+      "createdAt": "2026-12-29T09:35:52.1776467-06:00",
+      "modifiedAt": "2026-12-29T11:10:45.0357704-06:00"
+    }
+  ]
+}
