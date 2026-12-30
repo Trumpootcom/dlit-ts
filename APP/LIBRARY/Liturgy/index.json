@@ -1,0 +1,24 @@
+{
+  "name": "Liturgy",
+  "folder": "Liturgy",
+  "songs": [
+    {
+      "type": "liturgy",
+      "number": "APOSTLE",
+      "title": "Apostles Creed",
+      "firstLine": "I believe in God the Father Almighty"
+    },
+    {
+      "type": "liturgy",
+      "number": "NICENE",
+      "title": "Nicene Creed",
+      "firstLine": "We believe in one God, the Father"
+    },
+    {
+      "type": "liturgy",
+      "number": "OUR_FATHER",
+      "title": "Our Father",
+      "firstLine": "Our Father who art in heaven"
+    }
+  ]
+}

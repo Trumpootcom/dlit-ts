@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <PackageReference Include="AlphaTab" Version="1.9.0" />
+    <PackageReference Include="AlphaSkia.Native.Windows" Version="3.5.147" />
+    <ProjectReference Include="../Smts.Core/Smts.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -13,6 +14,8 @@ internal sealed partial class PlannerWindow
     private static readonly IBrush Ink = Brush.Parse("#1E1E1E");
     private static readonly IBrush Brown = Brush.Parse("#705E38");
     private static readonly IBrush Paper = Brush.Parse("#73BBA577");
+    private static readonly IBrush ServiceBrown = Brush.Parse("#7E632A");
+    private static readonly IBrush ServiceCream = Brush.Parse("#E1D8C5");
 
     // The fallback service glyph from template_ts/assets/icons/service.svg.
     private static Geometry ReadServiceIcon()
@@ -31,9 +34,28 @@ internal sealed partial class PlannerWindow
             if (service is null) return null;
             var row = new DockPanel { Margin = new Thickness(8, 0) };
             row.Children.Add(new PathIcon { Data = icon, Width = 34, Height = 25,
-                Foreground = Brush.Parse("#7E632A"), Margin = new Thickness(0, 0, 8, 0) });
-            row.Children.Add(CardText(service.Name, 14, FontWeight.SemiBold, 1));
-            return Card(row, Paper, 40, "#80705E38");
+                Margin = new Thickness(0, 0, 5, 0) });
+            row.Children.Add(new Border
+            {
+                Classes = { "service-date" }, CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(5, 2), Margin = new Thickness(0, 0, 9, 0),
+                VerticalAlignment = VerticalAlignment.Center,
+                Child = new TextBlock
+                {
+                    Text = service.ServiceDate.ToString("MM-dd-yy", System.Globalization.CultureInfo.InvariantCulture),
+                    FontSize = 13, FontWeight = FontWeight.Bold
+                }
+            });
+            row.Children.Add(new TextBlock
+            {
+                Text = service.ServiceName, FontSize = 14, FontWeight = FontWeight.Bold,
+                VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis
+            });
+            return new Border
+            {
+                Classes = { "service-card" }, Child = row, MinHeight = 40, CornerRadius = new CornerRadius(6),
+                BorderBrush = ServiceBrown, BorderThickness = new Thickness(1), ClipToBounds = true
+            };
         });
         order.ItemTemplate = new FuncDataTemplate<Entry>((item, _) =>
             item is null ? null : MusicCard(item, null));
@@ -51,11 +73,40 @@ internal sealed partial class PlannerWindow
                     new Setter(ContentControl.HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch)
                 }
             });
+            if (list == services) continue;
             list.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected"))
             {
                 Setters = { new Setter(TemplatedControl.BackgroundProperty, Brush.Parse("#806F94B4")) }
             });
         }
+        // The inverted card itself is the selection indicator.
+        services.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected"))
+        {
+            Setters = { new Setter(Control.FocusAdornerProperty, null) }
+        });
+        services.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected")
+            .Template().OfType<ContentPresenter>().Name("PART_ContentPresenter"))
+        {
+            Setters =
+            {
+                new Setter(ContentPresenter.BackgroundProperty, Brushes.Transparent),
+                new Setter(ContentPresenter.BorderBrushProperty, Brushes.Transparent)
+            }
+        });
+        ServiceColors(x => x.OfType<ListBoxItem>(), ServiceCream, ServiceBrown);
+        ServiceColors(x => x.OfType<ListBoxItem>().Class(":selected"), ServiceBrown, ServiceCream);
+    }
+
+    private void ServiceColors(Func<Selector?, Selector> state, IBrush fill, IBrush text)
+    {
+        services.Styles.Add(new Style(x => state(x).Descendant().OfType<Border>().Class("service-card"))
+        {
+            Setters = { new Setter(Border.BackgroundProperty, fill), new Setter(TextBlock.ForegroundProperty, text) }
+        });
+        services.Styles.Add(new Style(x => state(x).Descendant().OfType<Border>().Class("service-date"))
+        {
+            Setters = { new Setter(Border.BackgroundProperty, text), new Setter(TextBlock.ForegroundProperty, fill) }
+        });
     }
 
     private static Border Card(Control content, IBrush fill, int height, string outline = "#54705E38") =>

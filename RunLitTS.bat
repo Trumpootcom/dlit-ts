@@ -1,3 +1,3 @@
 @echo off
 setlocal
-dotnet run --project "%~dp0tools\litts\litts.csproj" -- "%~dp0."
+start "" /D "%~dp0." "%~dp0APP\LitTS\litts.exe" "%~dp0." --left-half

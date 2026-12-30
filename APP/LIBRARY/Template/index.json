@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "type": "hymnal",
+  "id": "template",
+  "name": "Template",
+  "folder": "Template",
+  "songs": [
+    {
+      "type": "template",
+      "number": "DOXOLOGY",
+      "title": "Doxology",
+      "firstLine": "Praise God From Whom All Blessings Flow"
+    },
+    {
+      "type": "template",
+      "number": "FAMILY",
+      "title": "Family of God (Chorus)",
+      "firstLine": "I'm so glad I'm a part of the family of God"
+    },
+    {
+      "type": "template",
+      "number": "GLORIA_PATRI",
+      "title": "Gloria Patri",
+      "firstLine": "Glory Be to the Father"
+    },
+    {
+      "type": "template",
+      "number": "GOD_BE_WITH",
+      "title": "God Be With You",
+      "firstLine": "God Be With You Till We Meet Again"
+    },
+    {
+      "type": "template",
+      "number": "HAPPY_BDAY",
+      "title": "Happy Birthday",
+      "firstLine": "Happy birthday to you"
+    }
+  ]
+}

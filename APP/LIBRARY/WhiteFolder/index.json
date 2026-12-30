@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "type": "hymnal",
+  "id": "white_folder",
+  "name": "White Folder",
+  "folder": "WhiteFolder",
+  "songs": [
+    {
+      "number": "W001",
+      "title": "Because He Lives",
+      "firstLine": "Because He Lives"
+    },
+    {
+      "number": "W002",
+      "title": "Blessed Be the Name of the Lord",
+      "firstLine": "Blessed Be the Name of the Lord"
+    },
+    {
+      "number": "W003",
+      "title": "Give Thanks",
+      "firstLine": "Give Thanks"
+    },
+    {
+      "number": "W004",
+      "title": "God Bless America",
+      "firstLine": "God Bless America"
+    },
+    {
+      "number": "W005",
+      "title": "I'll Fly Away",
+      "firstLine": "I'll Fly Away"
+    },
+    {
+      "number": "W006",
+      "title": "In Christ Alone",
+      "firstLine": "In Christ Alone"
+    },
+    {
+      "number": "W007",
+      "title": "Jesus, Savior, All I Have is Thee",
+      "firstLine": "Jesus, Savior, All I Have is Thee"
+    },
+    {
+      "number": "W008",
+      "title": "Make Me a Channel of Your Peace",
+      "firstLine": "Make Me a Channel of Your Peace"
+    },
+    {
+      "number": "W009",
+      "title": "Take My Life, Lead Me Lord",
+      "firstLine": "Take My Life, Lead Me Lord"
+    },
+    {
+      "number": "W010",
+      "title": "We Will Glorify",
+      "firstLine": "We Will Glorify"
+    },
+    {
+      "number": "W011",
+      "title": "What a Day That Will Be",
+      "firstLine": "What a Day That Will Be"
+    },
+    {
+      "number": "W012",
+      "title": "Worthy of Worship",
+      "firstLine": "Worthy of Worship"
+    },
+    {
+      "number": "W075",
+      "title": "Family of God",
+      "firstLine": "I'm so glad I'm a part of the family of God"
+    },
+    {
+      "number": "W078",
+      "title": "Sweet, Sweet Spirit",
+      "firstLine": "There's a Sweet, Sweet Spirit in this place"
+    },
+    {
+      "number": "W121",
+      "title": "There's a Song in the Air",
+      "firstLine": "There's a Song in the Air"
+    },
+    {
+      "number": "W157",
+      "title": "The Old Rugged Cross",
+      "firstLine": "On a hill far away"
+    },
+    {
+      "number": "W196",
+      "title": "Trust and Obey",
+      "firstLine": "Trust and Obey"
+    },
+    {
+      "number": "W207",
+      "title": "Peace Like a River",
+      "firstLine": "Peace Like a River"
+    },
+    {
+      "number": "W214",
+      "title": "I Heard the Bells on Christmas Day",
+      "firstLine": "I Heard the Bells on Christmas Day"
+    },
+    {
+      "number": "W274",
+      "title": "Saved, Saved!",
+      "firstLine": "Saved, Saved!"
+    },
+    {
+      "number": "W281",
+      "title": "O, How I Love Jesus",
+      "firstLine": "O, How I Love Jesus"
+    },
+    {
+      "number": "W315",
+      "title": "Tell Me the Old Old Story",
+      "firstLine": "Tell Me the Old Old Story"
+    },
+    {
+      "number": "W404",
+      "title": "Precious Lord, Take My Hand",
+      "firstLine": "Precious Lord, Take My Hand"
+    },
+    {
+      "number": "W463",
+      "title": "Bringing in the Sheaves",
+      "firstLine": "Bringing in the Sheaves"
+    },
+    {
+      "number": "W468",
+      "title": "Fishers of Men",
+      "firstLine": "Fishers of Men"
+    },
+    {
+      "number": "W474",
+      "title": "Onward Christian Soldiers",
+      "firstLine": "Onward Christian Soldiers"
+    },
+    {
+      "number": "W530",
+      "title": "One Bread, One Body",
+      "firstLine": "Gentile or Jew, servant or free"
+    },
+    {
+      "number": "W533",
+      "title": "When We All Get To Heaven",
+      "firstLine": "When We All Get To Heaven"
+    },
+    {
+      "number": "W549",
+      "title": "The Star-Spangled Banner",
+      "firstLine": "The Star-Spangled Banner"
+    },
+    {
+      "number": "W555",
+      "title": "God Be with You Till We Meet Again",
+      "firstLine": "God Be with You Till We Meet Again"
+    },
+    {
+      "number": "W998",
+      "title": "Here We I Am To Worship",
+      "firstLine": "Light of the world"
+    },
+    {
+      "number": "W999",
+      "title": "I Have Decided To Follow Jesus",
+      "firstLine": "I have decided to follow Jesus"
+    }
+  ]
+}

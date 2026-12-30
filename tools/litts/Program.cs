@@ -28,8 +28,10 @@ public sealed class PlannerApp : Application
         {
             try
             {
-                var root = desktop.Args?.FirstOrDefault() ?? Directory.GetCurrentDirectory();
-                desktop.MainWindow = new PlannerWindow(new PlannerStore(Path.GetFullPath(root)));
+                var root = desktop.Args?.FirstOrDefault() ?? Path.Combine(AppContext.BaseDirectory, "..", "..");
+                var snapLeft = desktop.Args?.Contains("--snap-left") == true;
+                desktop.MainWindow = new PlannerWindow(new PlannerStore(Path.GetFullPath(root)),
+                    snapLeft || desktop.Args?.Contains("--left-half") == true, snapLeft);
             }
             catch (Exception error)
             {
@@ -125,7 +127,7 @@ internal sealed partial class PlannerWindow : Window
         };
     }
 
-    public PlannerWindow(PlannerStore store)
+    public PlannerWindow(PlannerStore store, bool leftHalf, bool snapLeft)
     {
         this.store = store;
         ConfigureCards();
@@ -140,7 +142,8 @@ internal sealed partial class PlannerWindow : Window
         foreach (var box in new[] { templates, sort })
             box.HorizontalAlignment = HorizontalAlignment.Stretch;
 
-        var panes = new Grid { ColumnDefinitions = new ColumnDefinitions("295,*,1.1*") };
+        ScrollViewer.SetVerticalScrollBarVisibility(services, Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden);
+        var panes = new Grid { ColumnDefinitions = new ColumnDefinitions("354,*,1.1*") };
         var browser = Pane("Services", services, templates,
             Row(ActionButton("New from template", async () => await Create()), ActionButton("Open", async () => await Open())));
         var details = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 6 };
@@ -174,7 +177,8 @@ internal sealed partial class PlannerWindow : Window
         status.Margin = new Thickness(8);
         layout.Children.Add(status);
         layout.Children.Add(panes);
-        Content = layout;
+        if (leftHalf) ConfigureLeftHalf(layout, snapLeft);
+        else Content = layout;
 
         services.DoubleTapped += async (_, _) => await Open();
         results.DoubleTapped += (_, _) => Replace();
@@ -211,6 +215,46 @@ internal sealed partial class PlannerWindow : Window
         services.ItemsSource = store.Services.ToList();
         if (store.Services.FirstOrDefault() is { } latest) LoadService(latest);
         else StartFromTemplate();
+    }
+
+    private void ConfigureLeftHalf(Control workspace, bool snapLeft)
+    {
+        // Keep the three panes usable when half the work area is smaller than the normal minimum.
+        var normalWidth = MinWidth;
+        var normalHeight = MinHeight;
+        MinWidth = 0;
+        MinHeight = 0;
+        var layout = new LayoutTransformControl { Child = workspace };
+        Content = layout;
+        SizeChanged += (_, e) =>
+        {
+            var scale = Math.Min(1, Math.Min(e.NewSize.Width / normalWidth, e.NewSize.Height / normalHeight));
+            if (scale > 0) layout.LayoutTransform = new ScaleTransform(scale, scale);
+        };
+        Opened += async (_, _) =>
+        {
+            if (snapLeft && OperatingSystem.IsWindows())
+            {
+                // Let Windows finish activating the new window before checking focus.
+                await Avalonia.Threading.Dispatcher.Yield(Avalonia.Threading.DispatcherPriority.Background);
+                if (!IsVisible) return;
+                var originalPosition = Position;
+                var originalSize = ClientSize;
+                if (WindowsSnap.TryLeft(this))
+                {
+                    // Leave native Snap (or a manual resize) alone. Fall back if Windows ignored the shortcut.
+                    await Task.Delay(500);
+                    if (!IsVisible || Position != originalPosition || ClientSize != originalSize) return;
+                }
+            }
+            var screen = Screens.ScreenFromWindow(this) ?? Screens.Primary;
+            if (screen == null) return;
+            var area = screen.WorkingArea;
+            var frame = FrameSize ?? ClientSize;
+            Width = area.Width / 2 / screen.Scaling - (frame.Width - ClientSize.Width);
+            Height = area.Height / screen.Scaling - (frame.Height - ClientSize.Height);
+            Position = area.Position;
+        };
     }
 
     private int RowAt(PointerEventArgs e)

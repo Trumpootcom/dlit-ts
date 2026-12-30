@@ -22,9 +22,10 @@ internal sealed class ServiceExport
     public ServiceExport(string root, Service service, Dictionary<string, string> bookPaths)
     {
         var date = service.ServiceDate.ToString("yyyy_MM_dd", CultureInfo.InvariantCulture);
-        midiFolder = Path.Combine(root, "SERVICES", date);
-        imageFolder = Path.Combine(root, "liturgist_files", date + "_img");
-        ArchivePath = Path.Combine(root, "liturgist_files", date + "_liturgy.zip");
+        midiFolder = Path.Combine(root, date);
+        var export = Path.Combine(root, "APP", "EXPORT");
+        imageFolder = Path.Combine(export, date + "_img");
+        ArchivePath = Path.Combine(export, date + "_liturgy.zip");
         var folders = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
         foreach (var (index, item) in service.Items.Index())
         {

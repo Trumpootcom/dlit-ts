@@ -56,7 +56,7 @@ internal sealed class PlannerStore
         Templates = ReadTemplates(Path.Combine(data, "templates.json"));
         RebuildUsage();
 
-        foreach (var path in Directory.GetDirectories(Path.Combine(root, "library")).Order())
+        foreach (var path in Directory.GetDirectories(Path.Combine(root, "APP", "LIBRARY")).Order())
         {
             var book = Read<Book>(Path.Combine(path, "index.json"));
             bookPaths.Add(book.Folder, path);
