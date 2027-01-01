@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Styling;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
@@ -8,6 +9,8 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Themes.Fluent;
 using Avalonia.VisualTree;
+
+using static LitTS.LayoutConfig;
 
 namespace LitTS;
 
@@ -20,7 +23,16 @@ internal static class Program
 
 public sealed class PlannerApp : Application
 {
-    public override void Initialize() => Styles.Add(new FluentTheme());
+    public override void Initialize()
+    {
+        Styles.Add(new FluentTheme());
+        using var stream = typeof(PlannerApp).Assembly.GetManifestResourceStream("LitTS.app_icon.ico")!;
+        var icon = new WindowIcon(stream);
+        Styles.Add(new Avalonia.Styling.Style(selector => selector.Is<Window>())
+        {
+            Setters = { new Avalonia.Styling.Setter(Window.IconProperty, icon) }
+        });
+    }
 
     public override void OnFrameworkInitializationCompleted()
     {
@@ -49,7 +61,7 @@ internal sealed partial class PlannerWindow : Window
     private readonly ListBox services = new();
     private readonly ListBox order = new();
     private readonly ListBox results = new();
-    private readonly ListBox templates = new() { Height = 112, Padding = new Thickness(0) };
+    private readonly ListBox templates = new() { Height = TemplateListHeight, Padding = new Thickness(0) };
     private readonly HashSet<string> selectedBooks = new();
     private readonly ComboBox sort = new();
     private readonly TextBox name = new() { PlaceholderText = "Service name", Width = 220 };
@@ -65,8 +77,8 @@ internal sealed partial class PlannerWindow : Window
     private Service? baseline;
     private string? editingTemplate;
     private readonly TextBox templateName = new() { IsVisible = false };
-    private readonly Button saveButton = new() { Content = "Save", Padding = new Thickness(10, 7) };
-    private readonly Button email = new() { Content = "Send email", Padding = new Thickness(10, 7) };
+    private readonly MenuItem saveCommand = new() { Header = "Save" };
+    private readonly MenuItem email = new() { Header = "Send Email" };
     private bool updating;
     private int dragIndex = -1;
     private bool confirming;
@@ -86,14 +98,59 @@ internal sealed partial class PlannerWindow : Window
         return panel;
     }
 
-    private static DockPanel Pane(string title, ListBox list, params Control[] tools)
+
+    private static Border ListHeading(string title) => new()
     {
-        var panel = new DockPanel { Margin = new Thickness(8) };
-        var header = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 0, 10) };
-        header.Children.Add(new TextBlock { Text = title, FontSize = 21, FontWeight = FontWeight.SemiBold });
-        foreach (var control in tools) header.Children.Add(control);
-        DockPanel.SetDock(header, Dock.Top);
-        panel.Children.Add(header);
+        Background = Brown, CornerRadius = new CornerRadius(PaneRadius, PaneRadius, 0, 0),
+        Height = TitleBarHeight,
+        Padding = new Thickness(TitlePaddingX, TitlePaddingY),
+        Child = new TextBlock
+        {
+            VerticalAlignment = VerticalAlignment.Center,
+            Text = title, FontSize = TitleFontSize, FontWeight = TitleWeight, Foreground = ServiceCream
+        }
+    };
+
+    private static Border ListFooter() => new()
+    {
+        Background = Brown, Height = PaneRadius,
+        CornerRadius = new CornerRadius(0, 0, PaneRadius, PaneRadius)
+    };
+
+    private DockPanel Pane(string title, ListBox list, params Control[] tools)
+    {
+        var panel = new DockPanel
+        {
+            Margin = new Thickness(PaneMargin, list == order ? HeadingGap : PaneMargin,
+                PaneMargin, list == services ? 0 : PaneMargin)
+        };
+        void DockTop(Control control)
+        {
+            DockPanel.SetDock(control, Dock.Top);
+            panel.Children.Add(control);
+        }
+
+        if (list == results)
+            DockTop(new TextBlock { Text = title, FontSize = TitleFontSize, FontWeight = TitleWeight });
+        if (list == order) DockTop(ListHeading(title));
+        foreach (var control in tools)
+        {
+            if (control != tools[0] || list == results) control.Margin = new Thickness(0, ControlRowGap, 0, 0);
+            DockTop(control);
+        }
+        if (list == results) list.Margin = new Thickness(0, LibraryListGap, 0, 0);
+        else
+        {
+            if (list != order)
+            {
+                var heading = ListHeading(title);
+                heading.Margin = new Thickness(0, HeadingGap, 0, 0);
+                DockTop(heading);
+            }
+            var footer = ListFooter();
+            DockPanel.SetDock(footer, Dock.Bottom);
+            panel.Children.Add(footer);
+        }
         panel.Children.Add(list);
         return panel;
     }
@@ -146,32 +203,47 @@ internal sealed partial class PlannerWindow : Window
         sort.SelectedIndex = 0;
         sort.HorizontalAlignment = HorizontalAlignment.Stretch;
         templates.DoubleTapped += async (_, _) => await Create();
-        foreach (var list in new[] { services, templates })
+        foreach (var list in new[] { services, templates, order })
         {
             ScrollViewer.SetVerticalScrollBarVisibility(list, Avalonia.Controls.Primitives.ScrollBarVisibility.Visible);
             ScrollViewer.SetAllowAutoHide(list, false);
         }
-        // Give the former 354-pixel browser width to the library, preserving the editor width.
         var panes = new Grid
         {
-            ColumnDefinitions = new ColumnDefinitions("*,354,1.1*"),
-            RowDefinitions = new RowDefinitions("45*,55*")
+            ColumnDefinitions = new ColumnDefinitions($"{LeftColumnWidth},*"),
+            RowDefinitions = new RowDefinitions($"{BrowserPercent}*,{100 - BrowserPercent}*")
         };
-        var browser = Pane("Service templates", services, templates,
-            new TextBlock { Text = "Services", FontSize = 21, FontWeight = FontWeight.SemiBold });
-        var details = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 6 };
-        name.Width = double.NaN;
-        saveButton.Click += (_, _) => Save();
+        var templateSection = new StackPanel { Children = { ListHeading("Service templates"), templates, ListFooter() } };
+        var browser = Pane("Services", services, templateSection);
+        saveCommand.Click += (_, _) => Save();
         templateName.TextChanged += (_, _) => UpdateDetails();
         email.Click += async (_, _) => await SendEmail(email);
-        Grid.SetColumn(date, 1);
-        Grid.SetColumn(email, 2);
-        details.Children.Add(name);
+        var export = Command("Export", Export);
+        export.Bind(IsEnabledProperty, email.GetObservable(IsEnabledProperty));
+        var divider = new Separator();
+        divider.Bind(IsVisibleProperty, email.GetObservable(IsVisibleProperty));
+        export.Bind(IsVisibleProperty, email.GetObservable(IsVisibleProperty));
+        var actions = MenuButton("Order of worship actions");
+        actions.Flyout = new MenuFlyout
+        {
+            ItemsSource = new Control[]
+            {
+                saveCommand, Command("Undo", () => History(undo, redo)),
+                Command("Redo", () => History(redo, undo)), Command("Revert", Revert),
+                divider, email, export
+            }
+        };
+
+        var details = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("Auto,*,Auto"), ColumnSpacing = 6
+        };
+        name.Width = double.NaN;
+        Grid.SetColumn(name, 1);
+        Grid.SetColumn(actions, 2);
         details.Children.Add(date);
-        details.Children.Add(email);
-        var exportButton = ActionButton("Export", Export);
-        exportButton.Bind(IsVisibleProperty, email.GetObservable(IsVisibleProperty));
-        exportButton.Bind(IsEnabledProperty, email.GetObservable(IsEnabledProperty));
+        details.Children.Add(name);
+        details.Children.Add(actions);
         var templateFields = new StackPanel
         {
             Spacing = 4,
@@ -179,21 +251,22 @@ internal sealed partial class PlannerWindow : Window
                 new TextBlock { Text = "Default service name" } }
         };
         templateFields.Bind(IsVisibleProperty, templateName.GetObservable(IsVisibleProperty));
-        var editor = Pane("Order of worship", order, templateFields, details,
-            Row(saveButton, ActionButton("Undo", () => History(undo, redo)),
-                ActionButton("Redo", () => History(redo, undo)), ActionButton("Revert", Revert),
-                exportButton));
+        var bar = new Border
+        {
+            Background = ListCream, BorderBrush = Brown, BorderThickness = new Thickness(2, 0, 2, 1),
+            Padding = new Thickness(6, 4),
+            Child = new StackPanel { Spacing = ControlRowGap, Children = { templateFields, details } }
+        };
+        var editor = Pane("Order of worship", order, bar);
         order.ContextMenu = new ContextMenu { ItemsSource = new[] { PlaceholderCommand() } };
-        var picker = Pane("Music library", results, search, HymnalFilters(), Row(midi, image, sort),
-            Row(ActionButton("Insert after", AddSong)));
+        var picker = Pane("Music library", results, search, HymnalFilters(), Row(midi, image, sort));
         Grid.SetRow(editor, 1);
         Grid.SetColumn(picker, 1);
-        Grid.SetColumnSpan(picker, 2);
         Grid.SetRowSpan(picker, 2);
         panes.Children.Add(browser);
         panes.Children.Add(editor);
         panes.Children.Add(picker);
-        var layout = new DockPanel { Margin = new Thickness(12) };
+        var layout = new DockPanel { Margin = new Thickness(WindowMargin) };
         DockPanel.SetDock(status, Dock.Bottom);
         status.Margin = new Thickness(8);
         layout.Children.Add(status);
@@ -211,6 +284,11 @@ internal sealed partial class PlannerWindow : Window
         image.IsCheckedChanged += (_, _) => Filter();
         order.AddHandler(PointerPressedEvent, (_, e) =>
         {
+            if (e.Source is Visual visual && visual.FindAncestorOfType<Button>(true) != null)
+            {
+                dragIndex = -1;
+                return;
+            }
             dragIndex = e.GetCurrentPoint(order).Properties.IsLeftButtonPressed ? RowAt(e) : -1;
         }, RoutingStrategies.Tunnel, true);
         order.AddHandler(PointerReleasedEvent, (_, e) =>
@@ -507,7 +585,7 @@ internal sealed partial class PlannerWindow : Window
         editingTemplate = templateKey;
         templateName.IsVisible = templateKey != null;
         date.IsVisible = email.IsVisible = templateKey == null;
-        saveButton.Content = templateKey == null ? "Save" : "Save Template";
+        saveCommand.Header = templateKey == null ? "Save" : "Save Template";
         if (templateKey != null) templates.SelectedItem = templateKey;
         baseline = fresh ? null : service;
         undo.Clear();
@@ -662,18 +740,12 @@ internal sealed partial class PlannerWindow : Window
         }
     }
 
-    private void AddSong()
-    {
-        if (results.SelectedItem is Choice choice) Insert(choice.Item);
-        else status.Text = "Select a song first.";
-    }
-
     private void Replace()
     {
         var index = order.SelectedIndex;
         if (index >= 0 && results.SelectedItem is Choice choice)
             Edit(items => items[index] = choice.Item, index);
-        else status.Text = "Select a service position and a song, or use Insert after.";
+        else status.Text = "Select a service position and a song, or choose Add To Service.";
     }
 
     private sealed record EmailComposition(string[] Recipients, string Text);
@@ -723,7 +795,7 @@ internal sealed partial class PlannerWindow : Window
             Margin = new Thickness(22), RowSpacing = 12, RowDefinitions = new RowDefinitions("Auto,Auto,*,Auto"),
             Children =
             {
-                new TextBlock { Text = service.ToString(), FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                new TextBlock { Text = service.ToString(), FontWeight = TitleWeight, TextWrapping = TextWrapping.Wrap },
                 recipientsList, editor, buttons
             }
         };
@@ -731,7 +803,7 @@ internal sealed partial class PlannerWindow : Window
         return dialog.ShowDialog<EmailComposition?>(this);
     }
 
-    private async Task SendEmail(Button email)
+    private async Task SendEmail(MenuItem email)
     {
         if (!DateComplete || string.IsNullOrWhiteSpace(name.Text))
         {

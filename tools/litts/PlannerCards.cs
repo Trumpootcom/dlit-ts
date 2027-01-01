@@ -20,6 +20,7 @@ internal sealed partial class PlannerWindow
     private static readonly IBrush Brown = Brush.Parse("#705E38");
     private static readonly IBrush Paper = Brush.Parse("#73BBA577");
     private static readonly IBrush ServiceBrown = Brush.Parse("#7E632A");
+    private static readonly IBrush ListCream = Brush.Parse("#F8F4EB");
     private static readonly IBrush ServiceCream = Brush.Parse("#E1D8C5");
 
     // The fallback service glyph from template_ts/assets/icons/service.svg.
@@ -39,7 +40,7 @@ internal sealed partial class PlannerWindow
             if (service is null) return null;
             var card = ServiceCard(service.ServiceDate.ToString("MM-dd-yy", System.Globalization.CultureInfo.InvariantCulture),
                 service.ServiceName);
-            card.ContextRequested += (_, _) => services.SelectedItem = service;
+            AddRowMenuButton(row: (DockPanel)card.Child!, menuOwner: card, select: () => services.SelectedItem = service);
             var edit = new MenuItem { Header = "Edit Service" };
             edit.Click += async (_, _) =>
             {
@@ -60,7 +61,7 @@ internal sealed partial class PlannerWindow
         {
             if (key is null) return null;
             var card = ServiceCard("TEMPLATE", key);
-            card.ContextRequested += (_, _) => templates.SelectedItem = key;
+            AddRowMenuButton((DockPanel)card.Child!, card, () => templates.SelectedItem = key);
             var create = new MenuItem { Header = "New Service from Template" };
             create.Click += async (_, _) =>
             {
@@ -119,12 +120,31 @@ internal sealed partial class PlannerWindow
                     new Setter(ContentControl.HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch)
                 }
             });
-            if (list == services || list == templates)
+            if (list != results)
             {
+                list.Background = ListCream;
+                list.BorderBrush = Brown;
+                list.BorderThickness = new Thickness(2, 0);
+                list.CornerRadius = new CornerRadius(0);
+                list.ClipToBounds = true;
                 list.Styles.Add(new Style(x => x.OfType<Avalonia.Controls.Primitives.ScrollBar>().Class(":vertical"))
                 {
-                    Setters = { new Setter(Layoutable.WidthProperty, 16d) }
+                    Setters =
+                    {
+                        new Setter(Layoutable.WidthProperty, 16d),
+                        new Setter(Layoutable.MarginProperty, new Thickness(0)),
+                        new Setter(TemplatedControl.BackgroundProperty, ListCream),
+                        new Setter(TemplatedControl.CornerRadiusProperty, new CornerRadius(0))
+                    }
                 });
+                list.Styles.Add(new Style(x => x.OfType<ScrollBar>().Class(":vertical").Template()
+                    .OfType<Thumb>())
+                {
+                    Setters = { new Setter(TemplatedControl.BackgroundProperty, ServiceBrown) }
+                });
+            }
+            if (list == services || list == templates)
+            {
                 ConfigureServiceColors(list);
                 continue;
             }
@@ -168,6 +188,48 @@ internal sealed partial class PlannerWindow
         }
     }
 
+    private static MenuItem Command(string label, Action action)
+        {
+            var command = new MenuItem { Header = label };
+            command.Click += (_, _) => action();
+            return command;
+        }
+
+    private static Button MenuButton(string label)
+    {
+        var button = new Button
+        {
+            Content = new PathIcon
+            {
+                Width = 4, Height = 18,
+                Data = StreamGeometry.Parse(
+                    "M2,0 A2,2 0 1 1 2,4 A2,2 0 1 1 2,0 Z " +
+                    "M2,7 A2,2 0 1 1 2,11 A2,2 0 1 1 2,7 Z " +
+                    "M2,14 A2,2 0 1 1 2,18 A2,2 0 1 1 2,14 Z")
+            },
+            Background = Brushes.Transparent,
+            Width = 32, Height = 30, Padding = new Thickness(0),
+            HorizontalContentAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        button.Classes.Add("row-menu");
+        Avalonia.Automation.AutomationProperties.SetName(button, label);
+        return button;
+    }
+
+    private static void AddRowMenuButton(DockPanel row, Border menuOwner, Action select)
+    {
+        var button = MenuButton("Row menu");
+        DockPanel.SetDock(button, Dock.Right);
+        row.Children.Insert(0, button);
+        menuOwner.ContextRequested += (_, _) => select();
+        button.Click += (_, _) =>
+        {
+            select();
+            menuOwner.ContextMenu?.Open(menuOwner);
+        };
+    }
+
     private static void ConfigureServiceColors(ListBox list)
     {
         // The inverted card itself is the selection indicator.
@@ -190,6 +252,10 @@ internal sealed partial class PlannerWindow
 
     private static void ServiceColors(ListBox list, Func<Selector?, Selector> state, IBrush fill, IBrush text)
     {
+        list.Styles.Add(new Style(x => state(x).Descendant().OfType<Button>().Class("row-menu"))
+        {
+            Setters = { new Setter(Button.ForegroundProperty, text) }
+        });
         list.Styles.Add(new Style(x => state(x).Descendant().OfType<Border>().Class("service-card"))
         {
             Setters = { new Setter(Border.BackgroundProperty, fill), new Setter(TextBlock.ForegroundProperty, text) }
@@ -299,28 +365,23 @@ internal sealed partial class PlannerWindow
         card.ClearValue(Border.BorderBrushProperty);
         if (choice != null)
         {
-            card.ContextRequested += (_, _) => results.SelectedItem = choice;
+            AddRowMenuButton(row, card, () => results.SelectedItem = choice);
             var replace = new MenuItem { Header = "Replace Selected Hymn" };
             replace.Click += (_, _) =>
             {
                 results.SelectedItem = choice;
                 Replace();
             };
+            var insert = new MenuItem { Header = "Insert After" };
+            insert.Click += (_, _) => Insert(item);
             var append = new MenuItem { Header = "Add To Service" };
             append.Click += (_, _) => Edit(items => items.Add(item), draft.Items.Length);
             var resource = new MenuItem { Header = "Add MIDI, PNG resource" };
             resource.Click += async (_, _) => await AddResource(item);
-            card.ContextMenu = new ContextMenu { ItemsSource = new[] { replace, append, resource } };
+            card.ContextMenu = new ContextMenu { ItemsSource = new[] { replace, insert, append, resource } };
         }
         else
         {
-            MenuItem Command(string label, Action action)
-            {
-                var command = new MenuItem { Header = label };
-                command.Click += (_, _) => action();
-                return command;
-            }
-
             var start = Command("Move to Start", () => Move(0));
             var up = Command("Move Up", () => Move(order.SelectedIndex - 1));
             var down = Command("Move Down", () => Move(order.SelectedIndex + 1));
@@ -336,13 +397,13 @@ internal sealed partial class PlannerWindow
                     Command("Delete", Remove)
                 }
             };
-            card.ContextRequested += (_, _) =>
+            AddRowMenuButton(row, card, () =>
             {
                 if (card.FindAncestorOfType<ListBoxItem>() is { } container)
                     container.IsSelected = true;
                 start.IsEnabled = up.IsEnabled = order.SelectedIndex > 0;
                 end.IsEnabled = down.IsEnabled = order.SelectedIndex < draft.Items.Length - 1;
-            };
+            });
         }
         ToolTip.SetTip(card, choice?.ToString() ?? item.ToString());
         return card;
