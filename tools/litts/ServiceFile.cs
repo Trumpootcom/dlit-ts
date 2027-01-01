@@ -55,6 +55,17 @@ internal sealed class ServiceFile
         if (index < 0) next.Add(saved);
         else next[index] = saved;
 
+        Commit(next);
+    }
+
+    public void Delete(string id)
+    {
+        var next = Values.Where(service => service.Id != id).ToList();
+        Commit(next);
+    }
+
+    private void Commit(List<Service> next)
+    {
         var temp = path + "." + Guid.NewGuid() + ".tmp";
         try
         {

@@ -4,6 +4,9 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Presenters;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 using Avalonia.Media;
 using Avalonia.Styling;
 
@@ -11,6 +14,8 @@ namespace LitTS;
 
 internal sealed partial class PlannerWindow
 {
+    private static readonly IBrush SelectionBorder = Brush.Parse("#c45656");
+    private static readonly IBrush HoverBorder = Brush.Parse("#6b5422");
     private static readonly IBrush Ink = Brush.Parse("#1E1E1E");
     private static readonly IBrush Brown = Brush.Parse("#705E38");
     private static readonly IBrush Paper = Brush.Parse("#73BBA577");
@@ -32,6 +37,47 @@ internal sealed partial class PlannerWindow
         services.ItemTemplate = new FuncDataTemplate<Service>((service, _) =>
         {
             if (service is null) return null;
+            var card = ServiceCard(service.ServiceDate.ToString("MM-dd-yy", System.Globalization.CultureInfo.InvariantCulture),
+                service.ServiceName);
+            card.ContextRequested += (_, _) => services.SelectedItem = service;
+            var edit = new MenuItem { Header = "Edit Service" };
+            edit.Click += async (_, _) =>
+            {
+                services.SelectedItem = service;
+                await Open();
+            };
+            var saveAs = new MenuItem { Header = "Save As Template" };
+            saveAs.Click += async (_, _) => await SaveAsTemplate(service);
+            var delete = new MenuItem { Header = "Delete" };
+            delete.Click += async (_, _) => await DeleteService(service);
+            card.ContextMenu = new ContextMenu
+            {
+                ItemsSource = new Control[] { edit, new Separator(), saveAs, new Separator(), delete }
+            };
+            return card;
+        });
+        templates.ItemTemplate = new FuncDataTemplate<string>((key, _) =>
+        {
+            if (key is null) return null;
+            var card = ServiceCard("TEMPLATE", key);
+            card.ContextRequested += (_, _) => templates.SelectedItem = key;
+            var create = new MenuItem { Header = "New Service from Template" };
+            create.Click += async (_, _) =>
+            {
+                templates.SelectedItem = key;
+                await Create();
+            };
+            var edit = new MenuItem { Header = "Edit Template" };
+            edit.Click += async (_, _) => await EditTemplate(key);
+            var delete = new MenuItem { Header = "Delete" };
+            delete.Click += async (_, _) => await DeleteTemplate(key);
+            card.ContextMenu = new ContextMenu { ItemsSource = new Control[] { create, edit, new Separator(), delete } };
+            return card;
+        });
+
+        Border ServiceCard(string badge, string title)
+        {
+
             var row = new DockPanel { Margin = new Thickness(8, 0) };
             row.Children.Add(new PathIcon { Data = icon, Width = 34, Height = 25,
                 Margin = new Thickness(0, 0, 5, 0) });
@@ -42,13 +88,13 @@ internal sealed partial class PlannerWindow
                 VerticalAlignment = VerticalAlignment.Center,
                 Child = new TextBlock
                 {
-                    Text = service.ServiceDate.ToString("MM-dd-yy", System.Globalization.CultureInfo.InvariantCulture),
+                    Text = badge,
                     FontSize = 13, FontWeight = FontWeight.Bold
                 }
             });
             row.Children.Add(new TextBlock
             {
-                Text = service.ServiceName, FontSize = 14, FontWeight = FontWeight.Bold,
+                Text = title, FontSize = 14, FontWeight = FontWeight.Bold,
                 VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis
             });
             return new Border
@@ -56,12 +102,12 @@ internal sealed partial class PlannerWindow
                 Classes = { "service-card" }, Child = row, MinHeight = 40, CornerRadius = new CornerRadius(6),
                 BorderBrush = ServiceBrown, BorderThickness = new Thickness(1), ClipToBounds = true
             };
-        });
+        }
         order.ItemTemplate = new FuncDataTemplate<Entry>((item, _) =>
             item is null ? null : MusicCard(item, null));
         results.ItemTemplate = new FuncDataTemplate<Choice>((choice, _) =>
             choice is null ? null : MusicCard(choice.Item, choice));
-        foreach (var list in new[] { services, order, results })
+        foreach (var list in new[] { services, templates, order, results })
         {
             list.Background = Brushes.White;
             list.Styles.Add(new Style(x => x.OfType<ListBoxItem>())
@@ -73,18 +119,63 @@ internal sealed partial class PlannerWindow
                     new Setter(ContentControl.HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch)
                 }
             });
-            if (list == services) continue;
-            list.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected"))
+            if (list == services || list == templates)
             {
-                Setters = { new Setter(TemplatedControl.BackgroundProperty, Brush.Parse("#806F94B4")) }
+                list.Styles.Add(new Style(x => x.OfType<Avalonia.Controls.Primitives.ScrollBar>().Class(":vertical"))
+                {
+                    Setters = { new Setter(Layoutable.WidthProperty, 16d) }
+                });
+                ConfigureServiceColors(list);
+                continue;
+            }
+            // Let the rounded card draw all feedback instead of the Fluent row presenter.
+            list.ItemContainerTheme = new ControlTheme(typeof(ListBoxItem))
+            {
+                Setters =
+                {
+                    new Setter(TemplatedControl.TemplateProperty, new FuncControlTemplate<ListBoxItem>((item, scope) =>
+                        new ContentPresenter
+                        {
+                            Padding = new Thickness(2),
+                            Background = Brushes.Transparent,
+                            HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                            [!ContentPresenter.ContentProperty] = new Avalonia.Data.TemplateBinding(ContentControl.ContentProperty),
+                            [!ContentPresenter.ContentTemplateProperty] = new Avalonia.Data.TemplateBinding(ContentControl.ContentTemplateProperty)
+                        })),
+                    new Setter(Control.FocusAdornerProperty, null)
+                }
+            };
+            list.Styles.Add(new Style(x => x.OfType<Border>().Class("music-card"))
+            {
+                Setters = { new Setter(Border.BorderBrushProperty, Brushes.Transparent) }
+            });
+            list.AddHandler(PointerPressedEvent, (_, e) =>
+            {
+                if (e.GetCurrentPoint(list).Properties.IsRightButtonPressed &&
+                    (e.Source as Visual)?.FindAncestorOfType<ListBoxItem>(true) is { } target)
+                    list.SelectedItem = target.DataContext;
+            }, RoutingStrategies.Tunnel);
+            list.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":pointerover")
+                .Descendant().OfType<Border>().Class("music-card"))
+            {
+                Setters = { new Setter(Border.BorderBrushProperty, HoverBorder) }
+            });
+            list.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected")
+                .Descendant().OfType<Border>().Class("music-card"))
+            {
+                Setters = { new Setter(Border.BorderBrushProperty, SelectionBorder) }
             });
         }
+    }
+
+    private static void ConfigureServiceColors(ListBox list)
+    {
         // The inverted card itself is the selection indicator.
-        services.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected"))
+        list.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected"))
         {
             Setters = { new Setter(Control.FocusAdornerProperty, null) }
         });
-        services.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected")
+        list.Styles.Add(new Style(x => x.OfType<ListBoxItem>().Class(":selected")
             .Template().OfType<ContentPresenter>().Name("PART_ContentPresenter"))
         {
             Setters =
@@ -93,17 +184,17 @@ internal sealed partial class PlannerWindow
                 new Setter(ContentPresenter.BorderBrushProperty, Brushes.Transparent)
             }
         });
-        ServiceColors(x => x.OfType<ListBoxItem>(), ServiceCream, ServiceBrown);
-        ServiceColors(x => x.OfType<ListBoxItem>().Class(":selected"), ServiceBrown, ServiceCream);
+        ServiceColors(list, x => x.OfType<ListBoxItem>(), ServiceCream, ServiceBrown);
+        ServiceColors(list, x => x.OfType<ListBoxItem>().Class(":selected"), ServiceBrown, ServiceCream);
     }
 
-    private void ServiceColors(Func<Selector?, Selector> state, IBrush fill, IBrush text)
+    private static void ServiceColors(ListBox list, Func<Selector?, Selector> state, IBrush fill, IBrush text)
     {
-        services.Styles.Add(new Style(x => state(x).Descendant().OfType<Border>().Class("service-card"))
+        list.Styles.Add(new Style(x => state(x).Descendant().OfType<Border>().Class("service-card"))
         {
             Setters = { new Setter(Border.BackgroundProperty, fill), new Setter(TextBlock.ForegroundProperty, text) }
         });
-        services.Styles.Add(new Style(x => state(x).Descendant().OfType<Border>().Class("service-date"))
+        list.Styles.Add(new Style(x => state(x).Descendant().OfType<Border>().Class("service-date"))
         {
             Setters = { new Setter(Border.BackgroundProperty, text), new Setter(TextBlock.ForegroundProperty, fill) }
         });
@@ -150,6 +241,14 @@ internal sealed partial class PlannerWindow
         _ => "#A44646"
     });
 
+    private MenuItem PlaceholderCommand()
+    {
+        var command = new MenuItem { Header = "Add Placeholder" };
+        command.Click += (_, _) => Edit(items => items.Add(new Entry("placeholder", Label: "PLACEHOLDER")),
+            draft.Items.Length);
+        return command;
+    }
+
     private Border MusicCard(Entry item, Choice? choice)
     {
         var library = choice != null;
@@ -168,6 +267,8 @@ internal sealed partial class PlannerWindow
             row.Children.Add(CardText(" ⠿ ", 16, FontWeight.Normal, 1));
         }
 
+        if (!library && item.Number != null)
+            item = store.Songs.FirstOrDefault(song => song.Item.Key == item.Key)?.Item ?? item;
         var icons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(5, 0, 4, 0) };
         if (library || item.Type is "hymn" or "template") icons.Children.Add(Resource(true, item.HasMidi));
         if (library || item.Type is "hymn" or "template" or "liturgy") icons.Children.Add(Resource(false, item.HasImage));
@@ -193,6 +294,56 @@ internal sealed partial class PlannerWindow
             _ => "#C7D4C7AA"
         });
         var card = Card(row, fill, 38);
+        card.Classes.Add("music-card");
+        card.BorderThickness = new Thickness(3);
+        card.ClearValue(Border.BorderBrushProperty);
+        if (choice != null)
+        {
+            card.ContextRequested += (_, _) => results.SelectedItem = choice;
+            var replace = new MenuItem { Header = "Replace Selected Hymn" };
+            replace.Click += (_, _) =>
+            {
+                results.SelectedItem = choice;
+                Replace();
+            };
+            var append = new MenuItem { Header = "Add To Service" };
+            append.Click += (_, _) => Edit(items => items.Add(item), draft.Items.Length);
+            var resource = new MenuItem { Header = "Add MIDI, PNG resource" };
+            resource.Click += async (_, _) => await AddResource(item);
+            card.ContextMenu = new ContextMenu { ItemsSource = new[] { replace, append, resource } };
+        }
+        else
+        {
+            MenuItem Command(string label, Action action)
+            {
+                var command = new MenuItem { Header = label };
+                command.Click += (_, _) => action();
+                return command;
+            }
+
+            var start = Command("Move to Start", () => Move(0));
+            var up = Command("Move Up", () => Move(order.SelectedIndex - 1));
+            var down = Command("Move Down", () => Move(order.SelectedIndex + 1));
+            var end = Command("Move to End", () => Move(draft.Items.Length - 1));
+            card.ContextMenu = new ContextMenu
+            {
+                ItemsSource = new Control[]
+                {
+                    start, up, down, end,
+                    new Separator(),
+                    PlaceholderCommand(),
+                    new Separator(),
+                    Command("Delete", Remove)
+                }
+            };
+            card.ContextRequested += (_, _) =>
+            {
+                if (card.FindAncestorOfType<ListBoxItem>() is { } container)
+                    container.IsSelected = true;
+                start.IsEnabled = up.IsEnabled = order.SelectedIndex > 0;
+                end.IsEnabled = down.IsEnabled = order.SelectedIndex < draft.Items.Length - 1;
+            };
+        }
         ToolTip.SetTip(card, choice?.ToString() ?? item.ToString());
         return card;
     }

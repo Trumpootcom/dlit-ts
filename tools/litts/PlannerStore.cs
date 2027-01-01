@@ -41,7 +41,7 @@ internal sealed class PlannerStore
     private readonly Dictionary<string, string> bookPaths = new(StringComparer.OrdinalIgnoreCase);
     private readonly ServiceFile services;
     public IEnumerable<Service> Services => services.Values.OrderByDescending(s => s.ServiceDate);
-    public IReadOnlyDictionary<string, ServiceTemplate> Templates { get; }
+    public Dictionary<string, ServiceTemplate> Templates { get; private set; }
     public List<Song> Songs { get; } = [];
     public Dictionary<string, SortedDictionary<string, int>> Usage { get; } = new();
 
@@ -94,6 +94,77 @@ internal sealed class PlannerStore
                 throw new InvalidDataException($"Duplicate template name: {template.Name}.");
         }
         return templates;
+    }
+
+    public void CreateTemplate(string title, Service source)
+    {
+        var path = Path.Combine(data, "templates.json");
+        var current = ReadTemplates(path);
+        var now = DateTime.Now.ToString("O");
+        var template = new ServiceTemplate(Guid.NewGuid().ToString(), title, source.ServiceName,
+            source.Items, now, now);
+        if (!current.TryAdd(title, template))
+            throw new InvalidDataException($"A template named {title} already exists.");
+        Write(path, new TemplateDocument(1, current.Values.ToArray()), true);
+        Templates = current;
+    }
+
+    public void DeleteService(Service service)
+    {
+        services.Delete(service.Id);
+        RebuildUsage();
+    }
+
+    public void SaveTemplate(string key, Service draft)
+    {
+        var path = Path.Combine(data, "templates.json");
+        var current = ReadTemplates(path);
+        var original = Templates[key];
+        if (!current.TryGetValue(key, out var template) || template.Id != original.Id ||
+            template.ModifiedAt != original.ModifiedAt)
+            throw new InvalidDataException("Template changed on disk. Reopen LitTS before saving.");
+        var title = draft.Name.Trim();
+        if (!title.Equals(key, StringComparison.OrdinalIgnoreCase) && current.ContainsKey(title))
+            throw new InvalidDataException($"A template named {title} already exists.");
+        var updated = template with
+        {
+            Name = title, ServiceName = draft.ServiceName, Items = draft.Items,
+            ModifiedAt = DateTime.Now.ToString("O")
+        };
+        var rows = current.Values.Select(row => row.Id == original.Id ? updated : row).ToArray();
+        var next = rows.ToDictionary(row => row.Name.Trim(), StringComparer.OrdinalIgnoreCase);
+        Write(path, new TemplateDocument(1, rows), true);
+        Templates = next;
+    }
+
+    public void DeleteTemplate(string key)
+    {
+        var path = Path.Combine(data, "templates.json");
+        var current = ReadTemplates(path);
+        if (!current.TryGetValue(key, out var template) || template.Id != Templates[key].Id)
+            throw new InvalidDataException("Templates changed on disk. Reopen LitTS before deleting.");
+        current.Remove(key);
+        Write(path, new TemplateDocument(1, current.Values.ToArray()), true);
+        Templates = current;
+    }
+
+    public void ImportResource(Entry hymn, string source)
+    {
+        if (string.IsNullOrWhiteSpace(hymn.Number) || !ServiceExport.Resources([source], hymn.Number).Any())
+            throw new InvalidDataException($"Choose a MIDI or image file starting with {hymn.Number}.");
+
+        var folder = bookPaths[hymn.HymnalFolder!];
+        File.Copy(source, Path.Combine(folder, Path.GetFileName(source)), overwrite: false);
+        var files = Directory.GetFiles(folder);
+        for (int i = 0; i < Songs.Count; i++)
+        {
+            var song = Songs[i];
+            if (song.Item.HymnalFolder != hymn.HymnalFolder) continue;
+            var matches = ServiceExport.Resources(files, song.Item.Number!);
+            Songs[i] = song with { Item = song.Item with {
+                HasMidi = matches.Any(ServiceExport.IsMidi), HasImage = matches.Any(ServiceExport.IsImage)
+            } };
+        }
     }
 
     public ServiceExport PlanExport(Service service) => new(root, service, bookPaths);

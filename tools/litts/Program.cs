@@ -49,7 +49,7 @@ internal sealed partial class PlannerWindow : Window
     private readonly ListBox services = new();
     private readonly ListBox order = new();
     private readonly ListBox results = new();
-    private readonly ComboBox templates = new();
+    private readonly ListBox templates = new() { Height = 112, Padding = new Thickness(0) };
     private readonly HashSet<string> selectedBooks = new();
     private readonly ComboBox sort = new();
     private readonly TextBox name = new() { PlaceholderText = "Service name", Width = 220 };
@@ -58,10 +58,15 @@ internal sealed partial class PlannerWindow : Window
     private readonly CheckBox midi = new() { Content = "MIDI" };
     private readonly CheckBox image = new() { Content = "Images" };
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap };
-    private readonly Stack<Service> undo = new();
-    private readonly Stack<Service> redo = new();
+    private sealed record HistoryEntry(Service Draft, int SelectedIndex);
+    private readonly Stack<HistoryEntry> undo = new();
+    private readonly Stack<HistoryEntry> redo = new();
     private Service draft = null!;
     private Service? baseline;
+    private string? editingTemplate;
+    private readonly TextBox templateName = new() { IsVisible = false };
+    private readonly Button saveButton = new() { Content = "Save", Padding = new Thickness(10, 7) };
+    private readonly Button email = new() { Content = "Send email", Padding = new Thickness(10, 7) };
     private bool updating;
     private int dragIndex = -1;
     private bool confirming;
@@ -139,16 +144,25 @@ internal sealed partial class PlannerWindow : Window
         templates.SelectedIndex = 0;
         sort.ItemsSource = new[] { "Number", "Least recently used", "Most recently used" };
         sort.SelectedIndex = 0;
-        foreach (var box in new[] { templates, sort })
-            box.HorizontalAlignment = HorizontalAlignment.Stretch;
-
-        ScrollViewer.SetVerticalScrollBarVisibility(services, Avalonia.Controls.Primitives.ScrollBarVisibility.Hidden);
-        var panes = new Grid { ColumnDefinitions = new ColumnDefinitions("354,*,1.1*") };
-        var browser = Pane("Services", services, templates,
-            Row(ActionButton("New from template", async () => await Create()), ActionButton("Open", async () => await Open())));
+        sort.HorizontalAlignment = HorizontalAlignment.Stretch;
+        templates.DoubleTapped += async (_, _) => await Create();
+        foreach (var list in new[] { services, templates })
+        {
+            ScrollViewer.SetVerticalScrollBarVisibility(list, Avalonia.Controls.Primitives.ScrollBarVisibility.Visible);
+            ScrollViewer.SetAllowAutoHide(list, false);
+        }
+        // Give the former 354-pixel browser width to the library, preserving the editor width.
+        var panes = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("*,354,1.1*"),
+            RowDefinitions = new RowDefinitions("45*,55*")
+        };
+        var browser = Pane("Service templates", services, templates,
+            new TextBlock { Text = "Services", FontSize = 21, FontWeight = FontWeight.SemiBold });
         var details = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto,Auto"), ColumnSpacing = 6 };
         name.Width = double.NaN;
-        var email = new Button { Content = "Send email", Padding = new Thickness(10, 7) };
+        saveButton.Click += (_, _) => Save();
+        templateName.TextChanged += (_, _) => UpdateDetails();
         email.Click += async (_, _) => await SendEmail(email);
         Grid.SetColumn(date, 1);
         Grid.SetColumn(email, 2);
@@ -156,19 +170,26 @@ internal sealed partial class PlannerWindow : Window
         details.Children.Add(date);
         details.Children.Add(email);
         var exportButton = ActionButton("Export", Export);
+        exportButton.Bind(IsVisibleProperty, email.GetObservable(IsVisibleProperty));
         exportButton.Bind(IsEnabledProperty, email.GetObservable(IsEnabledProperty));
-        var editor = Pane("Order of worship", order, details,
-            Row(ActionButton("Save", () => Save()), ActionButton("Undo", () => History(undo, redo)),
+        var templateFields = new StackPanel
+        {
+            Spacing = 4,
+            Children = { new TextBlock { Text = "Template name" }, templateName,
+                new TextBlock { Text = "Default service name" } }
+        };
+        templateFields.Bind(IsVisibleProperty, templateName.GetObservable(IsVisibleProperty));
+        var editor = Pane("Order of worship", order, templateFields, details,
+            Row(saveButton, ActionButton("Undo", () => History(undo, redo)),
                 ActionButton("Redo", () => History(redo, undo)), ActionButton("Revert", Revert),
-                exportButton),
-            Row(ActionButton("+ Placeholder", () => Insert(new Entry("placeholder", Label: "PLACEHOLDER"))),
-                ActionButton("Up", () => Move(order.SelectedIndex - 1)),
-                ActionButton("Down", () => Move(order.SelectedIndex + 1)),
-                ActionButton("Remove", Remove)));
+                exportButton));
+        order.ContextMenu = new ContextMenu { ItemsSource = new[] { PlaceholderCommand() } };
         var picker = Pane("Music library", results, search, HymnalFilters(), Row(midi, image, sort),
-            Row(ActionButton("Replace selected", Replace), ActionButton("Insert after", AddSong)));
-        Grid.SetColumn(editor, 1);
-        Grid.SetColumn(picker, 2);
+            Row(ActionButton("Insert after", AddSong)));
+        Grid.SetRow(editor, 1);
+        Grid.SetColumn(picker, 1);
+        Grid.SetColumnSpan(picker, 2);
+        Grid.SetRowSpan(picker, 2);
         panes.Children.Add(browser);
         panes.Children.Add(editor);
         panes.Children.Add(picker);
@@ -214,7 +235,9 @@ internal sealed partial class PlannerWindow : Window
         };
         services.ItemsSource = store.Services.ToList();
         if (store.Services.FirstOrDefault() is { } latest) LoadService(latest);
-        else StartFromTemplate();
+        else if (templates.SelectedItem != null) StartFromTemplate();
+        else LoadService(new Service(DateOnly.FromDateTime(DateTime.Today), "New Service", [],
+            Guid.NewGuid().ToString(), "New Service", "", ""), true);
     }
 
     private void ConfigureLeftHalf(Control workspace, bool snapLeft)
@@ -285,14 +308,14 @@ internal sealed partial class PlannerWindow : Window
                 Margin = new Thickness(22), Spacing = 18,
                 Children =
                 {
-                    new TextBlock { Text = $"Save changes to {draft}?", TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = $"Save changes to {DocumentName}?", TextWrapping = TextWrapping.Wrap },
                     Row(ActionButton("Save", () => dialog.Close("save")),
                         ActionButton("Discard", () => dialog.Close("discard")), cancel)
                 }
             };
             var decision = await dialog.ShowDialog<string?>(this);
             if (decision == "discard" || (decision == "save" && Save())) return true;
-            services.SelectedItem = baseline;
+            services.SelectedItem = editingTemplate == null ? baseline : null;
             return false;
         }
         finally { confirming = false; }
@@ -300,13 +323,164 @@ internal sealed partial class PlannerWindow : Window
 
     private async Task Open()
     {
-        if (services.SelectedItem is not Service service || service.Id == draft.Id) return;
+        if (services.SelectedItem is not Service service || (editingTemplate == null && service.Id == draft.Id)) return;
         if (await CanLeave()) LoadService(service);
+    }
+
+    private async Task SaveAsTemplate(Service service)
+    {
+        var source = editingTemplate == null && service.Id == draft.Id ? draft : service;
+        if (string.IsNullOrWhiteSpace(source.ServiceName))
+        {
+            status.Text = "Enter a service name before saving a template.";
+            return;
+        }
+        var dialog = new Window
+        {
+            Title = "Save As Template", Width = 420, SizeToContent = SizeToContent.Height,
+            CanResize = false, WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        var title = new TextBox { Text = source.ServiceName };
+        var error = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        var cancel = ActionButton("Cancel", () => dialog.Close(false));
+        cancel.IsCancel = true;
+        var save = ActionButton("Save As Template", () =>
+        {
+            var key = title.Text?.Trim() ?? "";
+            if (key.Length == 0)
+            {
+                error.Text = "Enter a template name.";
+                return;
+            }
+            try { store.CreateTemplate(key, source); }
+            catch (Exception ex)
+            {
+                error.Text = ex.Message;
+                return;
+            }
+            dialog.Close(true);
+        });
+        save.IsDefault = true;
+        dialog.Content = new StackPanel
+        {
+            Margin = new Thickness(20), Spacing = 10,
+            Children = { new TextBlock { Text = "Template name" }, title, error, Row(save, cancel) }
+        };
+        dialog.Opened += (_, _) => { title.Focus(); title.SelectAll(); };
+        if (!await dialog.ShowDialog<bool>(this)) return;
+        templates.ItemsSource = store.Templates.Keys.ToList();
+        templates.SelectedItem = title.Text!.Trim();
+        templates.ScrollIntoView(templates.SelectedIndex);
+        status.Text = $"Created template {templates.SelectedItem}.";
+    }
+
+    private async Task DeleteService(Service service)
+    {
+        var active = editingTemplate == null && service.Id == draft.Id;
+        if (active && HasChanges)
+        {
+            status.Text = "Save or revert your service changes before deleting.";
+            return;
+        }
+        var dialog = new Window
+        {
+            Title = "Delete service", Width = 420, SizeToContent = SizeToContent.Height,
+            CanResize = false, WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        var cancel = ActionButton("Cancel", () => dialog.Close(false));
+        cancel.IsCancel = true;
+        dialog.Content = new StackPanel
+        {
+            Margin = new Thickness(20), Spacing = 16,
+            Children =
+            {
+                new TextBlock { Text = $"Delete the service {service}?", TextWrapping = TextWrapping.Wrap },
+                Row(ActionButton("Delete", () => dialog.Close(true)), cancel)
+            }
+        };
+        if (!await dialog.ShowDialog<bool>(this)) return;
+        var index = services.SelectedIndex;
+        try { store.DeleteService(service); }
+        catch (Exception ex)
+        {
+            status.Text = ex.Message;
+            return;
+        }
+        var remaining = store.Services.ToList();
+        services.ItemsSource = remaining;
+        if (active)
+        {
+            if (remaining.Count > 0) LoadService(remaining[Math.Clamp(index, 0, remaining.Count - 1)]);
+            else if (templates.SelectedItem != null) StartFromTemplate();
+            else LoadService(draft with { Items = [], Id = Guid.NewGuid().ToString() }, true);
+        }
+        else
+        {
+            services.SelectedItem = editingTemplate == null ? baseline : null;
+            Filter();
+        }
+        status.Text = $"Deleted {service}.";
+        try { store.SaveUsage(); }
+        catch (Exception ex) { status.Text = $"Service deleted. Usage cache update failed: {ex.Message}"; }
+    }
+
+    private async Task EditTemplate(string key)
+    {
+        if (editingTemplate == key || !await CanLeave()) return;
+        var template = store.Templates[key];
+        LoadService(new Service(DateOnly.FromDateTime(DateTime.Today), template.ServiceName,
+            template.Items, template.Id, key, template.CreatedAt, template.ModifiedAt), templateKey: key);
+    }
+
+    private async Task DeleteTemplate(string key)
+    {
+        if (editingTemplate == key && HasChanges)
+        {
+            status.Text = "Save or revert your template changes before deleting.";
+            return;
+        }
+        var dialog = new Window
+        {
+            Title = "Delete template", Width = 400, SizeToContent = SizeToContent.Height,
+            CanResize = false, WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        var cancel = ActionButton("Cancel", () => dialog.Close(false));
+        cancel.IsCancel = true;
+        dialog.Content = new StackPanel
+        {
+            Margin = new Thickness(20), Spacing = 16,
+            Children =
+            {
+                new TextBlock { Text = $"Delete the template �{key}�?", TextWrapping = TextWrapping.Wrap },
+                Row(ActionButton("Delete", () => dialog.Close(true)), cancel)
+            }
+        };
+        if (!await dialog.ShowDialog<bool>(this)) return;
+        try
+        {
+            var index = templates.SelectedIndex;
+            store.DeleteTemplate(key);
+            templates.ItemsSource = store.Templates.Keys.ToList();
+            templates.SelectedIndex = Math.Min(index, store.Templates.Count - 1);
+            if (editingTemplate == key)
+            {
+                if (store.Services.FirstOrDefault() is { } latest) LoadService(latest);
+                else if (templates.SelectedItem != null) StartFromTemplate();
+                else LoadService(draft with { Items = [], Id = Guid.NewGuid().ToString() }, true);
+            }
+            status.Text = $"Deleted template {key}.";
+        }
+        catch (Exception ex)
+        {
+            status.Text = ex.Message;
+        }
     }
 
     private async Task Create()
     {
-        if (templates.SelectedItem is string && await CanLeave()) StartFromTemplate();
+        if (templates.SelectedItem is not string key || !await CanLeave()) return;
+        templates.SelectedItem = key;
+        StartFromTemplate();
     }
 
     private void StartFromTemplate()
@@ -323,17 +497,22 @@ internal sealed partial class PlannerWindow : Window
 
     private void Revert()
     {
-        if (baseline != null) LoadService(baseline);
+        if (baseline != null) LoadService(baseline, templateKey: editingTemplate);
         else if (store.Services.FirstOrDefault() is { } latest) LoadService(latest);
         else LoadService(draft with { Items = [] }, true);
     }
 
-    private void LoadService(Service service, bool fresh = false)
+    private void LoadService(Service service, bool fresh = false, string? templateKey = null)
     {
+        editingTemplate = templateKey;
+        templateName.IsVisible = templateKey != null;
+        date.IsVisible = email.IsVisible = templateKey == null;
+        saveButton.Content = templateKey == null ? "Save" : "Save Template";
+        if (templateKey != null) templates.SelectedItem = templateKey;
         baseline = fresh ? null : service;
         undo.Clear();
         redo.Clear();
-        services.SelectedItem = baseline;
+        services.SelectedItem = editingTemplate == null ? baseline : null;
         Display(service, 0);
         status.Text = fresh ? "New service · choose a date and save." : "Select a position and a song to replace it, or drag a row to reorder.";
     }
@@ -342,6 +521,7 @@ internal sealed partial class PlannerWindow : Window
     {
         updating = true;
         draft = service;
+        if (editingTemplate != null) templateName.Text = service.Name;
         name.Text = service.ServiceName;
         date.Text = service.ServiceDate.ToString("yyyy-MM-dd");
         order.ItemsSource = service.Items;
@@ -352,7 +532,8 @@ internal sealed partial class PlannerWindow : Window
         Filter();
     }
 
-    private void RefreshTitle() => Title = $"LitTS   ·   {draft}" + (draft == baseline ? "" : "   *");
+    private string DocumentName => editingTemplate == null ? draft.ToString() : $"Template - {draft.Name}";
+    private void RefreshTitle() => Title = $"LitTS   ·   {DocumentName}" + (draft == baseline ? "" : "   *");
 
     private bool DateComplete => date.Text == draft.ServiceDate.ToString("yyyy-MM-dd");
 
@@ -365,13 +546,13 @@ internal sealed partial class PlannerWindow : Window
             Title = "LitTS   ·   *";
             return;
         }
-        var edited = draft with { ServiceName = name.Text ?? "", ServiceDate = day };
+        var edited = draft with { Name = editingTemplate == null ? draft.Name : templateName.Text ?? "", ServiceName = name.Text ?? "", ServiceDate = day };
         if (edited == draft)
         {
             RefreshTitle();
             return;
         }
-        undo.Push(draft);
+        undo.Push(new HistoryEntry(draft, order.SelectedIndex));
         redo.Clear();
         draft = edited;
         RefreshTitle();
@@ -379,11 +560,11 @@ internal sealed partial class PlannerWindow : Window
         status.Text = "Unsaved changes";
     }
 
-    private void History(Stack<Service> from, Stack<Service> to)
+    private void History(Stack<HistoryEntry> from, Stack<HistoryEntry> to)
     {
-        if (!from.TryPop(out var service)) return;
-        to.Push(draft);
-        Display(service, order.SelectedIndex);
+        if (!from.TryPop(out var entry)) return;
+        to.Push(new HistoryEntry(draft, order.SelectedIndex));
+        Display(entry.Draft, entry.SelectedIndex);
         status.Text = draft == baseline ? "Saved version" : "Unsaved changes";
     }
 
@@ -396,7 +577,7 @@ internal sealed partial class PlannerWindow : Window
         }
         var items = draft.Items.ToList();
         change(items);
-        undo.Push(draft);
+        undo.Push(new HistoryEntry(draft, order.SelectedIndex));
         redo.Clear();
         Display(draft with { Items = items.ToArray() }, index);
         status.Text = "Unsaved changes";
@@ -451,6 +632,34 @@ internal sealed partial class PlannerWindow : Window
         var choices = sorted.ThenBy(c => c.Item.Number).ToList();
         results.ItemsSource = choices;
         results.SelectedItem = choices.FirstOrDefault(c => c.Item.Key == selected);
+    }
+
+    private async Task AddResource(Entry hymn)
+    {
+        try
+        {
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = $"Add resource for {hymn.Number}",
+                FileTypeFilter = [new FilePickerFileType($"{hymn.Number} MIDI and images")
+                {
+                    Patterns = new[] { "mid", "midi", "png", "jpg", "jpeg" }
+                        .Select(ext => $"{hymn.Number}*.{ext}").ToArray()
+                }]
+            });
+            if (files.Count == 0) return;
+            var source = files[0].TryGetLocalPath() ?? throw new IOException("Choose a local file.");
+            store.ImportResource(hymn, source);
+            Filter();
+            var position = order.SelectedIndex;
+            order.ItemsSource = draft.Items.ToArray();
+            order.SelectedIndex = position;
+            status.Text = $"Added {Path.GetFileName(source)} to {hymn.HymnalFolder}.";
+        }
+        catch (Exception ex)
+        {
+            status.Text = ex.Message;
+        }
     }
 
     private void AddSong()
@@ -619,6 +828,30 @@ internal sealed partial class PlannerWindow : Window
 
     private bool Save()
     {
+        if (editingTemplate != null)
+        {
+            if (string.IsNullOrWhiteSpace(draft.Name) || string.IsNullOrWhiteSpace(draft.ServiceName))
+            {
+                status.Text = "Enter a template name and a default service name.";
+                return false;
+            }
+            try
+            {
+                store.SaveTemplate(editingTemplate, draft);
+                editingTemplate = draft.Name.Trim();
+                baseline = draft;
+                templates.ItemsSource = store.Templates.Keys.ToList();
+                templates.SelectedItem = editingTemplate;
+                RefreshTitle();
+                status.Text = $"Saved template {editingTemplate}.";
+                return true;
+            }
+            catch (Exception error)
+            {
+                status.Text = error.Message;
+                return false;
+            }
+        }
         if (string.IsNullOrWhiteSpace(name.Text) || !DateComplete)
         {
             status.Text = "Enter a service name and a valid date (yyyy-MM-dd).";
