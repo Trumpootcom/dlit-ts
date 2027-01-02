@@ -111,13 +111,39 @@ internal sealed partial class PlannerWindow : Window
         }
     };
 
+    private const double ScrollbarWidth = 16;
+    private const double ListSideBorder = 2;
+
+    private static Grid ListArea(ListBox list)
+    {
+        // Draw the divider independently of the scrollbar theme, even when scrolling is disabled.
+        var divider = new Border
+        {
+            Width = 1, Background = Brown, HorizontalAlignment = HorizontalAlignment.Right,
+            Margin = new Thickness(0, 0, ScrollbarWidth + ListSideBorder, 0),
+            IsHitTestVisible = false
+        };
+        return new Grid { Children = { list, divider } };
+    }
+
     private static Border ListFooter() => new()
     {
         Background = Brown, Height = PaneRadius,
         CornerRadius = new CornerRadius(0, 0, PaneRadius, PaneRadius)
     };
 
-    private DockPanel Pane(string title, ListBox list, params Control[] tools)
+    private static Border Options(params Control[] controls)
+    {
+        var rows = new StackPanel { Spacing = ControlRowGap };
+        foreach (var control in controls) rows.Children.Add(control);
+        return new Border
+        {
+            Background = ListCream, BorderBrush = Brown, BorderThickness = new Thickness(2, 0, 2, 1),
+            Padding = new Thickness(6, 4), Child = rows
+        };
+    }
+
+    private DockPanel Pane(string title, ListBox list, Control? options = null)
     {
         var panel = new DockPanel
         {
@@ -130,28 +156,18 @@ internal sealed partial class PlannerWindow : Window
             panel.Children.Add(control);
         }
 
-        if (list == results)
-            DockTop(new TextBlock { Text = title, FontSize = TitleFontSize, FontWeight = TitleWeight });
-        if (list == order) DockTop(ListHeading(title));
-        foreach (var control in tools)
+        var heading = ListHeading(title);
+        if (list == services)
         {
-            if (control != tools[0] || list == results) control.Margin = new Thickness(0, ControlRowGap, 0, 0);
-            DockTop(control);
+            DockTop(new StackPanel { Children = { ListHeading("Service templates"), ListArea(templates), ListFooter() } });
+            heading.Margin = new Thickness(0, HeadingGap, 0, 0);
         }
-        if (list == results) list.Margin = new Thickness(0, LibraryListGap, 0, 0);
-        else
-        {
-            if (list != order)
-            {
-                var heading = ListHeading(title);
-                heading.Margin = new Thickness(0, HeadingGap, 0, 0);
-                DockTop(heading);
-            }
-            var footer = ListFooter();
-            DockPanel.SetDock(footer, Dock.Bottom);
-            panel.Children.Add(footer);
-        }
-        panel.Children.Add(list);
+        DockTop(heading);
+        if (options != null) DockTop(options);
+        var footer = ListFooter();
+        DockPanel.SetDock(footer, Dock.Bottom);
+        panel.Children.Add(footer);
+        panel.Children.Add(ListArea(list));
         return panel;
     }
 
@@ -191,6 +207,7 @@ internal sealed partial class PlannerWindow : Window
 
     public PlannerWindow(PlannerStore store, bool leftHalf, bool snapLeft)
     {
+        Background = WindowBackground;
         this.store = store;
         ConfigureCards();
         Width = 1410;
@@ -203,7 +220,7 @@ internal sealed partial class PlannerWindow : Window
         sort.SelectedIndex = 0;
         sort.HorizontalAlignment = HorizontalAlignment.Stretch;
         templates.DoubleTapped += async (_, _) => await Create();
-        foreach (var list in new[] { services, templates, order })
+        foreach (var list in new[] { services, templates, order, results })
         {
             ScrollViewer.SetVerticalScrollBarVisibility(list, Avalonia.Controls.Primitives.ScrollBarVisibility.Visible);
             ScrollViewer.SetAllowAutoHide(list, false);
@@ -213,8 +230,7 @@ internal sealed partial class PlannerWindow : Window
             ColumnDefinitions = new ColumnDefinitions($"{LeftColumnWidth},*"),
             RowDefinitions = new RowDefinitions($"{BrowserPercent}*,{100 - BrowserPercent}*")
         };
-        var templateSection = new StackPanel { Children = { ListHeading("Service templates"), templates, ListFooter() } };
-        var browser = Pane("Services", services, templateSection);
+        var browser = Pane("Services", services);
         saveCommand.Click += (_, _) => Save();
         templateName.TextChanged += (_, _) => UpdateDetails();
         email.Click += async (_, _) => await SendEmail(email);
@@ -251,15 +267,9 @@ internal sealed partial class PlannerWindow : Window
                 new TextBlock { Text = "Default service name" } }
         };
         templateFields.Bind(IsVisibleProperty, templateName.GetObservable(IsVisibleProperty));
-        var bar = new Border
-        {
-            Background = ListCream, BorderBrush = Brown, BorderThickness = new Thickness(2, 0, 2, 1),
-            Padding = new Thickness(6, 4),
-            Child = new StackPanel { Spacing = ControlRowGap, Children = { templateFields, details } }
-        };
-        var editor = Pane("Order of worship", order, bar);
+        var editor = Pane("Order of worship", order, Options(templateFields, details));
         order.ContextMenu = new ContextMenu { ItemsSource = new[] { PlaceholderCommand() } };
-        var picker = Pane("Music library", results, search, HymnalFilters(), Row(midi, image, sort));
+        var picker = Pane("Music library", results, Options(search, HymnalFilters(), Row(midi, image, sort)));
         Grid.SetRow(editor, 1);
         Grid.SetColumn(picker, 1);
         Grid.SetRowSpan(picker, 2);
@@ -556,21 +566,29 @@ internal sealed partial class PlannerWindow : Window
 
     private async Task Create()
     {
-        if (templates.SelectedItem is not string key || !await CanLeave()) return;
-        templates.SelectedItem = key;
-        StartFromTemplate();
+        if (templates.SelectedItem is not string key) return;
+        var source = store.Templates[key];
+        if (!await CanLeave()) return;
+        // Saving a pending template edit can rename the selected template.
+        var template = store.Templates.Values.First(t => t.Id == source.Id);
+        templates.SelectedItem = template.Name.Trim();
+        SaveService(BuildFromTemplate(template), openAfterSave: true);
     }
 
     private void StartFromTemplate()
     {
-        if (templates.SelectedItem is not string key) return;
-        var template = store.Templates[key];
+        if (templates.SelectedItem is string key)
+            LoadService(BuildFromTemplate(store.Templates[key]), true);
+    }
+
+    private Service BuildFromTemplate(ServiceTemplate template)
+    {
         var day = DateOnly.FromDateTime(DateTime.Today);
         while (day.DayOfWeek != DayOfWeek.Sunday || store.Services.Any(s => s.ServiceDate == day))
             day = day.AddDays(1);
         var now = DateTime.Now.ToString("O");
-        LoadService(new Service(day, template.ServiceName, [.. template.Items], Guid.NewGuid().ToString(),
-            template.ServiceName, now, now), true);
+        return new Service(day, template.Name, [.. template.Items], Guid.NewGuid().ToString(),
+            template.Name, now, now);
     }
 
     private void Revert()
@@ -929,12 +947,25 @@ internal sealed partial class PlannerWindow : Window
             status.Text = "Enter a service name and a valid date (yyyy-MM-dd).";
             return false;
         }
+        return SaveService(draft);
+    }
+
+    private bool SaveService(Service service, bool openAfterSave = false)
+    {
         try
         {
-            draft = store.Save(draft);
-            baseline = draft;
+            var saved = store.Save(service);
             services.ItemsSource = store.Services.ToList();
-            services.SelectedItem = store.Services.First(s => s.Id == draft.Id);
+            if (openAfterSave)
+            {
+                LoadService(saved);
+                services.ScrollIntoView(saved);
+            }
+            else
+            {
+                draft = baseline = saved;
+                services.SelectedItem = saved;
+            }
             RefreshTitle();
             Filter();
             status.Text = $"Saved {draft}";

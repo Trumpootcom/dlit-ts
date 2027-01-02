@@ -17,10 +17,11 @@ internal sealed partial class PlannerWindow
     private static readonly IBrush SelectionBorder = Brush.Parse("#c45656");
     private static readonly IBrush HoverBorder = Brush.Parse("#6b5422");
     private static readonly IBrush Ink = Brush.Parse("#1E1E1E");
+    private static readonly IBrush WindowBackground = Brush.Parse("#A6997C");
     private static readonly IBrush Brown = Brush.Parse("#705E38");
     private static readonly IBrush Paper = Brush.Parse("#73BBA577");
     private static readonly IBrush ServiceBrown = Brush.Parse("#7E632A");
-    private static readonly IBrush ListCream = Brush.Parse("#F8F4EB");
+    private static readonly IBrush ListCream = Brush.Parse("#f8f4ebec");
     private static readonly IBrush ServiceCream = Brush.Parse("#E1D8C5");
 
     // The fallback service glyph from template_ts/assets/icons/service.svg.
@@ -110,7 +111,6 @@ internal sealed partial class PlannerWindow
             choice is null ? null : MusicCard(choice.Item, choice));
         foreach (var list in new[] { services, templates, order, results })
         {
-            list.Background = Brushes.White;
             list.Styles.Add(new Style(x => x.OfType<ListBoxItem>())
             {
                 Setters =
@@ -120,29 +120,30 @@ internal sealed partial class PlannerWindow
                     new Setter(ContentControl.HorizontalContentAlignmentProperty, HorizontalAlignment.Stretch)
                 }
             });
-            if (list != results)
+            list.Styles.Add(new Style(x => x.OfType<ListBoxItem>())
             {
-                list.Background = ListCream;
-                list.BorderBrush = Brown;
-                list.BorderThickness = new Thickness(2, 0);
-                list.CornerRadius = new CornerRadius(0);
-                list.ClipToBounds = true;
-                list.Styles.Add(new Style(x => x.OfType<Avalonia.Controls.Primitives.ScrollBar>().Class(":vertical"))
+                Setters = { new Setter(Layoutable.MarginProperty, new Thickness(0, 0, 4, 0)) }
+            });
+            list.Background = ListCream;
+            list.BorderBrush = Brown;
+            list.BorderThickness = new Thickness(ListSideBorder, 0);
+            list.CornerRadius = new CornerRadius(0);
+            list.ClipToBounds = true;
+            list.Styles.Add(new Style(x => x.OfType<Avalonia.Controls.Primitives.ScrollBar>().Class(":vertical"))
+            {
+                Setters =
                 {
-                    Setters =
-                    {
-                        new Setter(Layoutable.WidthProperty, 16d),
-                        new Setter(Layoutable.MarginProperty, new Thickness(0)),
-                        new Setter(TemplatedControl.BackgroundProperty, ListCream),
-                        new Setter(TemplatedControl.CornerRadiusProperty, new CornerRadius(0))
-                    }
-                });
-                list.Styles.Add(new Style(x => x.OfType<ScrollBar>().Class(":vertical").Template()
-                    .OfType<Thumb>())
-                {
-                    Setters = { new Setter(TemplatedControl.BackgroundProperty, ServiceBrown) }
-                });
-            }
+                    new Setter(Layoutable.WidthProperty, ScrollbarWidth),
+                    new Setter(Layoutable.MarginProperty, new Thickness(0)),
+                    new Setter(TemplatedControl.BackgroundProperty, ListCream),
+                    new Setter(TemplatedControl.CornerRadiusProperty, new CornerRadius(0))
+                }
+            });
+            list.Styles.Add(new Style(x => x.OfType<ScrollBar>().Class(":vertical").Template()
+                .OfType<Thumb>())
+            {
+                Setters = { new Setter(TemplatedControl.BackgroundProperty, ServiceBrown) }
+            });
             if (list == services || list == templates)
             {
                 ConfigureServiceColors(list);
