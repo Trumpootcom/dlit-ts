@@ -5,6 +5,8 @@ namespace LitTS;
 // Dimensions are in display-scaled pixels. Rebuild LitTS after editing.
 internal static class LayoutConfig
 {
+    public const bool ShowHymnalThumbnails = true; // Set to false to display spines.
+
     public const int LeftColumnWidth = 520;
     public const int BrowserPercent = 45; // Order of Worship gets the remainder.
     public const double WindowMargin = 4;

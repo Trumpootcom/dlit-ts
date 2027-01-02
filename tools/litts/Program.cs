@@ -171,38 +171,58 @@ internal sealed partial class PlannerWindow : Window
         return panel;
     }
 
-    private ScrollViewer HymnalFilters()
+    private Control HymnalFilters()
     {
-        const int columns = 3;
-        var grid = new Grid { ColumnDefinitions = new ColumnDefinitions("*,*,*") };
-        foreach (var folder in store.Songs.Select(song => song.Item.HymnalFolder).OfType<string>().Distinct())
+        const int bookHeight = ShowHymnalThumbnails ? 100 : 180;
+        var shelf = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = ShowHymnalThumbnails ? 6 : 0,
+            HorizontalAlignment = HorizontalAlignment.Center
+        };
+        var folders = store.Songs.Select(song => song.Item.HymnalFolder).OfType<string>()
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(folder => folder.ToUpperInvariant() switch
+            {
+                "LITURGY" => 1,
+                "TEMPLATE" => 2,
+                _ => 0
+            })
+            .ThenBy(folder => folder, StringComparer.OrdinalIgnoreCase);
+        foreach (var folder in folders)
         {
             selectedBooks.Add(folder);
             var box = new CheckBox
             {
-                Content = new TextBlock { Text = folder, TextWrapping = TextWrapping.Wrap },
-                IsChecked = true,
-                HorizontalAlignment = HorizontalAlignment.Stretch
+                IsChecked = true, HorizontalAlignment = HorizontalAlignment.Center,
+                MinWidth = 0, Padding = new Thickness(0)
             };
+            Avalonia.Automation.AutomationProperties.SetName(box, folder);
             box.IsCheckedChanged += (_, _) =>
             {
                 if (box.IsChecked == true) selectedBooks.Add(folder);
                 else selectedBooks.Remove(folder);
                 Filter();
             };
-            var index = grid.Children.Count;
-            if (index % columns == 0) grid.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-            Grid.SetRow(box, index / columns);
-            Grid.SetColumn(box, index % columns);
-            grid.Children.Add(box);
+            var path = store.BookImagePath(folder);
+            using var stream = File.Exists(path) ? File.OpenRead(path) : null;
+            Control bookImage = stream != null
+                ? new Image
+                {
+                    Source = Avalonia.Media.Imaging.Bitmap.DecodeToHeight(stream, bookHeight * 2),
+                    Height = bookHeight, Stretch = Stretch.Uniform
+                }
+                : new TextBlock { Text = folder, Width = 72, TextWrapping = TextWrapping.Wrap };
+            bookImage.PointerPressed += (_, e) =>
+            {
+                if (e.GetCurrentPoint(bookImage).Properties.IsLeftButtonPressed)
+                    box.IsChecked = box.IsChecked != true;
+            };
+            var book = new StackPanel { Spacing = 2, Children = { bookImage, box } };
+            ToolTip.SetTip(book, folder);
+            shelf.Children.Add(book);
         }
-        return new ScrollViewer
-        {
-            Content = grid,
-            MaxHeight = 108,
-            HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
-            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto
-        };
+        return new Viewbox { Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly,
+            Child = shelf };
     }
 
     public PlannerWindow(PlannerStore store, bool leftHalf, bool snapLeft)
@@ -269,7 +289,15 @@ internal sealed partial class PlannerWindow : Window
         templateFields.Bind(IsVisibleProperty, templateName.GetObservable(IsVisibleProperty));
         var editor = Pane("Order of worship", order, Options(templateFields, details));
         order.ContextMenu = new ContextMenu { ItemsSource = new[] { PlaceholderCommand() } };
-        var picker = Pane("Music library", results, Options(search, HymnalFilters(), Row(midi, image, sort)));
+        var libraryFilters = new Grid
+        {
+            ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8
+        };
+        var filters = Row(midi, image, sort);
+        Grid.SetColumn(filters, 1);
+        libraryFilters.Children.Add(search);
+        libraryFilters.Children.Add(filters);
+        var picker = Pane("Music library", results, Options(HymnalFilters(), libraryFilters));
         Grid.SetRow(editor, 1);
         Grid.SetColumn(picker, 1);
         Grid.SetRowSpan(picker, 2);

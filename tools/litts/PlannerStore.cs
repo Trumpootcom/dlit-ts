@@ -167,6 +167,9 @@ internal sealed class PlannerStore
         }
     }
 
+    public string BookImagePath(string folder) =>
+        Path.Combine(bookPaths[folder], LayoutConfig.ShowHymnalThumbnails ? "thumb.png" : "spine.png");
+
     public ServiceExport PlanExport(Service service) => new(root, service, bookPaths);
 
     public string[] ReadRecipients()
